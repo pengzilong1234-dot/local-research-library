@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>文献导航 · 示例库</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>文献导航 · Local Paper Nav</title>
+<meta name="referrer" content="no-referrer">
 <style>
 :root{--ink:#19333b;--muted:#64777b;--teal:#146b68;--pale:#eaf3f0;--line:#dce5e1;--paper:#f5f6f2;--gold:#a87535}
 *{box-sizing:border-box}
@@ -25,21 +26,9 @@ aside{position:fixed;inset:0 auto 0 0;width:244px;background:#fff;border-right:1
 .side-footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin:26px 9px 0;padding-top:15px}
 .side-footer button{border:0;background:none;color:var(--teal);padding:4px 0;text-align:left;font-size:12px}
 main{margin-left:244px;padding:35px 44px 70px;max-width:1660px}
-.mast{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
-.eyebrow{font-size:11px;letter-spacing:2px;color:var(--teal);font-weight:700}
+.eyebrow{font-size:12px;letter-spacing:.02em;color:var(--teal);font-weight:650}
 h1{font-size:34px;letter-spacing:-1px;margin:5px 0 0;font-weight:750}
-.subtitle{margin:5px 0 24px;color:var(--muted)}
 .inventory{font-size:12px;color:var(--muted);text-align:right;padding-top:13px;white-space:nowrap}
-.inventory strong{font-size:20px;color:var(--ink);font-weight:600}
-.focus-card{display:grid;grid-template-columns:minmax(0,1fr) 230px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;margin:0 0 28px;overflow:hidden}
-.focus-main{padding:24px 28px}
-.focus-top{display:flex;justify-content:space-between;gap:12px;color:var(--teal);font-size:12px}
-.focus-title{font-size:23px;line-height:1.5;margin:8px 0;font-weight:700}
-.focus-en{max-width:900px;color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 15px}
-.focus-side{background:#f0f5f1;border-left:1px solid var(--line);padding:25px 23px;display:flex;flex-direction:column;justify-content:center;gap:12px}
-.focus-side small{color:var(--muted)}
-.focus-side a{font-size:13px;line-height:1.5}
-.focus-side b{font-size:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:7px 13px;color:var(--ink);font-size:13px;text-decoration:none;white-space:nowrap}
 .btn:hover{background:#f0f4f1;text-decoration:none}
 .btn.primary{background:var(--teal);border-color:var(--teal);color:white}
@@ -101,7 +90,6 @@ dialog::backdrop{background:#16333766;backdrop-filter:blur(2px)}
 #toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:6px;z-index:20;font-size:13px}
 .mobile-nav{display:none}
 .storage-warning{font-size:12px;background:#fff3df;padding:9px 12px;color:#78551e;border-radius:5px;margin-bottom:12px}
-.folder-label{font-size:11px;color:var(--muted);overflow-wrap:anywhere;margin:0 0 9px}
 noscript{display:block;background:#fff0dc;padding:25px}
 
 @media(min-width:1650px){.result-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -109,9 +97,6 @@ noscript{display:block;background:#fff0dc;padding:25px}
 
 @media(max-width:1100px){aside{width:210px;padding:22px 12px}
 main{margin-left:210px;padding:28px 25px}
-.focus-card{grid-template-columns:1fr}
-.focus-side{border-left:0;border-top:1px solid var(--line);padding:14px 25px;flex-direction:row;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:15px}
-.focus-side small{display:none}
 .result-grid{grid-template-columns:1fr}
 }
 
@@ -123,10 +108,6 @@ main{margin-left:210px;padding:28px 25px}
 main{margin:0;padding:22px 15px}
 h1{font-size:29px}
 .inventory{display:none}
-.focus-main{padding:19px}
-.focus-title{font-size:20px}
-.focus-top{font-size:11px}
-.focus-side{padding:13px 19px}
 .search-panel{padding-top:8px}
 .searchbox{padding:0 10px;gap:8px}
 .searchbox input{font-size:14px}
@@ -141,7 +122,6 @@ select{max-width:150px}
 .result-count{max-width:140px;text-align:right}
 .dialog-body{padding:20px}
 .detail-title{font-size:19px}
-.subtitle{font-size:13px}
 }
 
 .scope-control{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;margin:8px 0}
@@ -149,22 +129,12 @@ select{max-width:150px}
 
 body{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
 
-.focus-main,.paper,.meta,.focus-top span,.focus-side,.navbtn,.focus-title,.detail-title,.detail-en,.dialog-body,.file-row,.tag{overflow-wrap:anywhere;min-width:0}
-
-.focus-top span{text-align:right}
-.focus-top b{flex:none}
-
 .quick button,.tag{white-space:normal;text-align:left}
 
 @media(max-width:720px){.scope-control{flex-wrap:wrap}
-.result-grid,.focus-card{grid-template-columns:minmax(0,1fr)}
-.focus-top{flex-wrap:wrap}
+.result-grid{grid-template-columns:minmax(0,1fr)}
 .result-head{flex-wrap:wrap;gap:8px}
 }
-
-
-
-.library-mark{display:inline-block;letter-spacing:.5px;font-weight:500;border:1px solid #bcdad3;background:#edf6f2;padding:0 6px;border-radius:4px;vertical-align:middle;margin-left:6px}
 
 .preview-content{line-height:1.95;white-space:pre-line;overflow-wrap:anywhere;margin:10px 0 25px}
 
@@ -178,9 +148,145 @@ body{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",s
 .eyebrow{line-height:1.8}
 
 @media(max-width:720px){.eyebrow{font-size:10px;letter-spacing:1.4px}
-.library-mark{margin-left:3px}
 }
 
+/* Guides share their evidence between search, cards and the figure dialog. */
+html{scrollbar-gutter:stable}
+body{font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+body:has(dialog[open]){overflow:hidden}
+main{padding:23px clamp(22px,3vw,50px) 54px;max-width:1660px}
+.mast{align-items:center;margin-bottom:19px}
+.mast-title{display:flex;gap:14px;align-items:center}
+h1{margin:0;font-size:28px;line-height:1.35;letter-spacing:0}
+.library-mark{border:1px solid #cadbd4;padding:3px 9px;color:#35685e;font-size:12px;border-radius:5px;letter-spacing:0}
+.inventory{text-align:right;white-space:normal;padding-top:0}
+.inventory strong{font-size:15px}
+.focus-card{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 20px;background:#e9f1ec;padding:13px 17px;margin:0 0 10px;border:1px solid #dbe7e0;border-radius:9px;font-size:13px}
+.continue,.focus-links{display:flex;align-items:center;flex-wrap:wrap;gap:6px 13px;min-width:0}
+.continue span{color:#397267;font-size:12px;white-space:nowrap}
+.resume,.mainfig,.rel-count{padding:0;border:0;background:none;color:var(--teal);text-align:left}
+.resume{font-size:14px;color:var(--ink);font-weight:650;overflow-wrap:anywhere}
+.focus-links{font-weight:550;font-size:12px;gap:6px 17px}
+.resume:hover,.mainfig:hover,.rel-count:hover,.paper h3 button:hover,.fig:hover .fig-short,.key-fig:hover{color:#075e56;text-decoration:underline;text-underline-offset:3px}
+.search-panel{padding:6px 0 10px}
+.searchbox input{padding:11px 0}
+.searchbox svg{flex:none;color:var(--teal)}
+.quick{margin:10px 0}
+.filters{row-gap:7px}
+.filters label{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.filters select{max-width:155px}
+.filters .spacer{flex:1}
+.result-head{margin:9px 0 12px}
+.result-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.paper{padding:17px 20px 14px;border-radius:11px;container-type:inline-size;overflow-wrap:anywhere}
+.paper-top{margin-bottom:9px}
+.meta{gap:5px 9px;color:#425e65;line-height:1.5;font-size:12.5px}
+.meta .method{font-size:11.5px;font-weight:550;background:#eaf3f0;color:#24665f;padding:3px 7px;border-radius:4px}
+.star{font-size:23px;line-height:1;padding:0 0 2px 5px;color:#768e89;flex:none}
+.star.saved{color:#a56b22}
+.star:hover{color:#99601a}
+.paper h3{font-size:18px;margin:0 0 6px;letter-spacing:.005em;line-height:1.52}
+.paper h3 button{font-weight:700}
+.lead{font-size:14px;line-height:1.76;color:#355158;margin:0 0 14px}
+.lead strong{color:#105750;font-weight:700}
+.note{font-size:14px;line-height:1.7}
+.english{line-height:1.5}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:auto}
+.gallery.count-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gallery.count-1{grid-template-columns:minmax(0,1fr)}
+.fig{display:flex;flex-direction:column;align-items:stretch;gap:5px;border:0;background:none;padding:0;text-align:left;min-width:0;color:inherit;border-radius:6px}
+.frame{display:flex;position:relative;align-items:center;justify-content:center;height:clamp(92px,22.5cqw,140px);overflow:hidden;border:1px solid #dfeae5;border-radius:6px;background:white;padding:5px}
+.frame img{display:block;width:100%;height:100%;object-fit:contain;max-width:100%}
+.frame i{display:grid;place-items:center;position:absolute;right:5px;bottom:5px;font:17px/1 "Segoe UI Symbol",sans-serif;color:#fff;background:var(--teal);width:23px;height:23px;border-radius:4px;opacity:0;transition:opacity .12s}
+.fig:hover .frame,.fig:focus-visible .frame{border-color:#418278}
+.fig:hover i,.fig:focus-visible i{opacity:1}
+.fig-meta{display:flex;gap:7px;align-items:center;margin-top:2px;color:#116761;font-size:13px;line-height:1.4;min-height:19px;flex-wrap:wrap}
+.fig-meta span{font-size:11px;color:#82511e;background:#f9f0e3;padding:1px 5px;border-radius:4px}
+.fig-short{font-size:13px;color:#34535a;line-height:1.48;text-wrap:pretty}
+.illustrated .tags{margin-top:12px;margin-bottom:10px}
+.tag{font-size:11px;padding:2px 6px}
+.tag:hover,.tag:focus-visible{background:#e2eeea}
+.paper-foot{padding-top:10px;margin-top:1px;gap:6px;flex-wrap:wrap}
+.paper-foot .actions{gap:5px 10px}
+.paper-foot .btn{font-size:12.5px}
+.paper-foot .btn.text{padding:5px 3px;color:#2a605d}
+.rel-count{font-size:12px;font-weight:500}
+.tip{margin-top:20px}
+.detail-label{color:var(--teal);font-size:13px;letter-spacing:.01em;margin:20px 0 5px}
+.detail-label+p{margin:0;line-height:1.8}
+.detail-title{font-size:22px}
+.detail-en{margin:5px 0 16px}
+.dialog-body .actions{margin-top:16px}
+.key-fig{width:100%;display:grid;align-items:baseline;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;font-size:14px}
+.key-fig b{color:var(--teal);min-width:54px}
+.key-fig small{color:var(--muted)}
+.disclaimer{font-size:12px;color:var(--muted);margin:22px 0 0}
+.sample-table{border-collapse:collapse;width:100%;margin:10px 0 20px;font-variant-numeric:tabular-nums;font-size:14px}
+.sample-table tr{border-bottom:1px solid var(--line)}
+.sample-table th{background:var(--pale)}
+.sample-table th,.sample-table td{text-align:center;padding:8px 3px}
+.sample-table tr:last-child td:last-child{color:#98481f;font-weight:700}
+#viewer{width:min(950px,95vw);max-height:94vh;max-height:94dvh}
+.figure-head{padding:16px 24px 0}
+#figMeta{font-size:12px;color:var(--teal);font-weight:600}
+#figTitle{margin:6px 0 14px;font-size:21px;line-height:1.45}
+.figure-area{padding:0 24px 10px}
+#imageFrame{background:#fff;overflow:auto;max-height:50vh;max-height:50dvh;border:1px solid var(--line);border-radius:8px;overscroll-behavior:contain}
+#imageFrame img{display:block;width:100%;height:auto;max-height:47vh;max-height:47dvh;object-fit:contain;margin:auto;cursor:zoom-in}
+#imageFrame.magnify img{width:auto;min-width:max(120%,850px);max-width:none;max-height:none;cursor:zoom-out}
+#imageError{padding:24px}
+.fig-tools{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted);margin:7px 0}
+#zoom{font-size:12px;color:var(--teal);background:none;border:none;padding:3px;white-space:nowrap}
+#figRead,#figLimit{line-height:1.75;font-size:15px;color:#304c54;margin:9px 0}
+#figLimit{font-size:14px;background:#eff6f2;border-left:3px solid #66a293;padding:9px 12px}
+.figure-footer,.figure-footer>div{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.figure-footer{justify-content:space-between;padding:12px 24px 16px;border-top:1px solid var(--line);background:white;position:sticky;bottom:0}
+#counter{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+@container (min-width:421px){
+  .count-1 .fig{display:grid;grid-template-columns:minmax(150px,47%) 1fr;gap:4px 14px}
+  .count-1 .frame{grid-row:1 / 3}
+  .count-1 .fig-meta{align-self:end}
+}
+@container (max-width:420px){
+  .gallery,.gallery.count-2{grid-template-columns:1fr;gap:10px}
+  .fig{display:grid;grid-template-columns:clamp(97px,34cqw,140px) minmax(0,1fr);gap:3px 11px}
+  .frame{grid-row:1/3;height:auto;min-height:58px;aspect-ratio:1.76;align-self:center;padding:2px;width:100%}
+  .fig-meta{align-self:end;margin-top:0}
+  .fig-short{line-height:1.4}
+  .paper h3{font-size:17px}
+  .illustrated .tags{margin-top:13px;flex-wrap:wrap}
+}
+@media(min-width:1940px){.result-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1100px){
+  .result-grid{grid-template-columns:minmax(0,1fr)}
+  .filters select{max-width:135px}
+  .mast{gap:10px}
+  .inventory{max-width:185px}
+}
+@media(max-width:720px){
+  main{padding:15px 13px 40px}
+  .mast{margin-bottom:12px}
+  .mast-title{gap:10px;flex-wrap:wrap}
+  h1{font-size:24px}
+  .library-mark{font-size:11px}
+  .focus-card{padding:10px 13px;margin:0 0 7px;gap:6px}
+  .resume{font-size:13px}
+  .continue{gap:4px 9px}
+  .focus-links{gap:5px 12px}
+  .search-panel{position:static}
+  .filters select{max-width:132px}
+  .paper{padding:15px}
+  .dialog-body{padding:17px}
+  .figure-area,.figure-head{padding-left:14px;padding-right:14px}
+  #figTitle{font-size:18px}
+  #figRead{font-size:14px}
+  .figure-footer{padding:10px 14px}
+  .figure-footer .btn{font-size:12px;padding:6px 8px}
+  .key-fig{gap:7px}
+  .sample-table{font-size:13px}
+}
+@media(max-height:650px){.search-panel,.figure-footer{position:static}}
+@media print{aside,.focus-card,.search-panel,.filters,.tip,.pagination,.paper-foot,.star,.tags{display:none}main{margin:0;padding:0}.result-grid{display:block}.paper{break-inside:avoid;margin-bottom:12px}}
 </style></head><body>
 <aside>
 <div class="brand"><span class="brand-icon">文</span><span>研究文献库</span></div>
@@ -191,20 +297,18 @@ body{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",s
 <nav id="topics" aria-label="研究主题"></nav>
 <div class="side-footer">
 <div id="indexInfo"></div>
-<div>示例题录 · 离线浏览</div>
+<div>本地文件 · 离线浏览</div>
 <button id="exportButton">导出收藏与最近记录</button><br>
 <button id="importButton">导入记录</button><input id="importFile" type="file" accept="application/json,.json" hidden></div></div></aside>
 <main>
 <header class="mast">
-<div>
-<div class="eyebrow">LOCAL RESEARCH LIBRARY <span class="library-mark">示例库</span></div>
-<h1>文献导航</h1>
-<p class="subtitle">原文、阅读笔记与分析结果，放在同一个入口。</p></div>
-<div class="inventory" id="inventory"></div></header>
+  <div class="mast-title"><h1>文献导航</h1><span class="library-mark" id="libraryMark"></span></div>
+  <div class="inventory" id="inventory"></div>
+</header>
 <div id="storageWarning" class="storage-warning" hidden>当前浏览器无法保存本地记录，搜索与预览仍可使用。</div>
-<section id="focus" class="focus-card" aria-label="正在阅读"></section>
+<section id="focus" class="focus-card" aria-label="阅读入口"></section>
 <section class="search-panel" aria-label="文献检索">
-<div class="searchbox"><span aria-hidden="true">⌕</span><input id="search" type="search" autocomplete="off" placeholder="搜索作者、题目或记忆词，例如：探针间距" aria-label="搜索作者、题目或中文主题">
+<div class="searchbox"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg><input id="search" type="search" autocomplete="off" placeholder="搜索作者、题目、结论或图号" aria-label="搜索作者、期刊、结论、图号或主题">
 <button id="clearSearch" class="clear" hidden>清空</button><span class="key">/</span></div>
 <div id="quick" class="quick" hidden></div>
 <div class="filters">
@@ -233,15 +337,30 @@ body{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",s
 <section id="results" class="result-grid" aria-label="检索结果"></section>
 <div id="empty" class="empty" hidden></div>
 <div id="pagination" class="pagination"></div>
-<p class="tip">本页为文献导航样板，题录与数据均为虚构示例。收藏与最近打开的记录保存在当前浏览器。</p>
+<p class="tip" id="tip"></p>
 <noscript>当前浏览器禁用了 JavaScript，请启用后使用搜索。论文文件仍保留在原目录中。</noscript></main>
-<dialog id="detail">
+<dialog id="detail" aria-labelledby="docTitle">
 <div class="dialog-body" id="detailBody"></div></dialog>
 <div id="toast" role="status" hidden></div>
+<dialog id="viewer" aria-labelledby="figTitle">
+  <div class="figure-head">
+    <div class="dialog-top"><span id="figMeta"></span><button class="close" id="figClose" aria-label="关闭图片">×</button></div>
+    <h2 id="figTitle" aria-live="polite"></h2>
+  </div>
+  <div class="figure-area">
+    <div id="imageFrame"><img id="fullFig" alt=""><p id="imageError" hidden>图片未找到。请检查图件目录，或直接查看原文。</p></div>
+    <div class="fig-tools"><span id="figSource"></span><button type="button" id="zoom" aria-pressed="false">放大图件</button></div>
+    <p id="figRead"></p><p id="figLimit"></p>
+  </div>
+  <div class="figure-footer">
+    <div><button type="button" class="btn" id="prev">← 上一图</button><span id="counter"></span><button class="btn" id="next">下一图 →</button></div>
+    <div id="figActions"></div>
+  </div>
+</dialog>
 <script id="catalogData" type="application/json">
 {
   "demo": true,
-  "generated": "2026-12-14",
+  "generated": "2026-12-20",
   "topics": {
     "t0": "霍尔推力器",
     "t1": "阴极与电子源",
@@ -256,6 +375,7 @@ body{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",s
   },
   "quick": [
     "探针间距",
+    "图 2a",
     "波间耦合",
     "Lin PSST",
     "呼吸振荡",
@@ -275,13 +395,16 @@ body{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",s
       "type": "pdf",
       "year": "2026",
       "journal": "Plasma Sources Science and Technology",
-      "note": "比较三组探针间距对应的相位差，讨论如何识别空间混叠。",
+      "note": "",
       "aliases": [
         "探针间距",
         "空间混叠",
         "相位差",
         "双探针",
-        "离子声波"
+        "离子声波",
+        "相位折回",
+        "第三组怎么变负了",
+        "相位反转"
       ],
       "topics": [
         "t7",
@@ -294,8 +417,169 @@ body{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",s
         "笔记/2026 - 双探针测量的相位差笔记.md",
         "分析/2026 - 三组探针间距的相位差对照.html"
       ],
-      "preview": "用两支探针记录同一波动时，增大探针间距会使相位差更容易分辨，也会增加相位跨过一个周期的可能。本文选取三组探针间距，对照各频段的互谱相位与相干性，并用不同间距反演的波数是否一致来识别空间混叠。",
-      "group": "spacing"
+      "preview": "",
+      "group": "spacing",
+      "guide": {
+        "kind": "双探针测量",
+        "heading": "间距加大，为什么相位差变成了负值？",
+        "lead": "波数固定为 0.4 rad/mm。探针间距从 5 mm 增至 10 mm 时，相位差越过 π，真实的 4.00 rad 折回为 −2.28 rad，直接反演会误判传播方向。",
+        "highlight": "4.00 rad 折回为 −2.28 rad",
+        "method": "设单一平面波沿两探针连线传播。约定相位差 Δφ = kd，取主值区间 [−π, π)。用 2、5、10 mm 三组间距比较从相位主值反推的波数。",
+        "limit": "这组数据给定了波数和相位符号约定。真实探针记录还要核对通道延迟、相干性和不同间距下的波动是否可比。",
+        "figs": [
+          {
+            "n": 2,
+            "part": "a",
+            "panels": "a",
+            "title": "10 mm 的相位主值变负",
+            "focus": "相位差什么时候跨过 π？",
+            "read": "横轴为间距，纵轴为相位差。2 mm 和 5 mm 时两组柱高相同。10 mm 时原值为 4.00 rad，超出主值区间，减去一个 2π 后得到约 −2.28 rad。",
+            "caution": "只看这一个负值，无法区分反向传播和相位折回。可以从两组小间距估计波数再做对照。",
+            "plot": {
+              "x": "探针间距 (mm)",
+              "xt": [
+                0,
+                2,
+                5,
+                10,
+                12
+              ],
+              "y": "相位差 (rad)",
+              "yt": [
+                -3,
+                -2,
+                -1,
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "lines": [
+                {
+                  "label": "原值",
+                  "points": [
+                    [2,0.8],
+                    [5,2],
+                    [10,4]
+                  ],
+                  "style": "bar"
+                },
+                {
+                  "label": "相位主值",
+                  "points": [
+                    [2,0.8],
+                    [5,2],
+                    [10,-2.28319]
+                  ],
+                  "style": "bar"
+                }
+              ]
+            }
+          },
+          {
+            "n": 2,
+            "part": "b",
+            "panels": "b",
+            "title": "约 7.85 mm 处开始折回",
+            "focus": "为什么相位曲线在这里跳变？",
+            "read": "间距连续增加时，Δφ 以 0.4 rad/mm 的斜率上升。到 π/k ≈ 7.85 mm 时，主值从接近 π 跳到 −π。10 mm 落在第二段。",
+            "caution": "跳变来自相位的表示范围。这里的连续扫描只用于解释三组离散示例。",
+            "plot": {
+              "x": "探针间距 (mm)",
+              "xt": [
+                0,
+                2,
+                4,
+                6,
+                8,
+                10,
+                12
+              ],
+              "y": "相位差 (rad)",
+              "yt": [
+                -4,
+                -2,
+                0,
+                2,
+                4,
+                6
+              ],
+              "lines": [
+                {
+                  "label": "原值",
+                  "points": [
+                    [0,0],
+                    [12,4.8]
+                  ],
+                  "style": "dash"
+                },
+                {
+                  "label": "相位主值",
+                  "points": [
+                    [0,0],
+                    [7.85398,3.14159],
+                    null,
+                    [7.85398,-3.14159],
+                    [12.0,-1.48319]
+                  ],
+                  "style": "line"
+                }
+              ]
+            }
+          },
+          {
+            "n": 3,
+            "part": "",
+            "panels": "",
+            "title": "加回一周，三组波数一致",
+            "focus": "怎样用另外两组间距交叉验证？",
+            "read": "将相位主值除以间距，前两组都给出 0.4 rad/mm。第三组直接相除约为 −0.228 rad/mm。对第三组相位加回 2π，再除以 10 mm，三组结果重合。",
+            "caution": "选取哪个整数倍的 2π 需要额外约束。多波同时存在时，不能把每个相位都看成一支平面波。",
+            "plot": {
+              "x": "探针间距 (mm)",
+              "xt": [
+                0,
+                2,
+                5,
+                10,
+                12
+              ],
+              "y": "波数 (rad/mm)",
+              "yt": [
+                -0.3,
+                -0.15,
+                0,
+                0.15,
+                0.3,
+                0.45,
+                0.6
+              ],
+              "lines": [
+                {
+                  "label": "校正后",
+                  "points": [
+                    [2,0.4],
+                    [5,0.4],
+                    [10,0.4]
+                  ],
+                  "style": "dash"
+                },
+                {
+                  "label": "直接换算",
+                  "points": [
+                    [2,0.4],
+                    [5,0.4],
+                    [10,-0.22832]
+                  ],
+                  "style": "dots"
+                }
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "id": "sample-2",
@@ -309,7 +593,7 @@ body{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",s
       "type": "pdf",
       "year": "2026",
       "journal": "Physics of Plasmas",
-      "note": "把放电电流和发光信号按周期对齐，比较两者的相位关系。",
+      "note": "",
       "aliases": [
         "呼吸振荡",
         "电流波形",
@@ -324,7 +608,275 @@ body{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",s
       "related": [
         "汇报/2025 - 呼吸振荡组会汇报.pptx"
       ],
-      "preview": "同步采集放电电流与通道出口的发光信号，以电流峰值作为每个振荡周期的时间基准。对齐后的光强序列用于比较电离区在一个周期内的位置变化，并检验相位差对平均窗口的敏感性。"
+      "preview": "",
+      "guide": {
+        "kind": "同步诊断",
+        "heading": "电流与发光同频，峰值也同步吗？",
+        "lead": "两路信号都以 30 kHz 振荡。按电流峰值对齐后，发光峰值晚约 4.17 μs，相当于 45° 的相位差。只看频谱主峰会漏掉这段时间差。",
+        "highlight": "发光峰值晚约 4.17 μs",
+        "method": "构造两路相同周期、相差八分之一周期的波形。每个周期以电流峰为时间零点，分别归一化后比较。",
+        "limit": "相同的主频不能保证同相。仪器延时也会形成相位差，实测时需要校准。",
+        "figs": [
+          {
+            "n": 3,
+            "part": "a",
+            "panels": "a",
+            "title": "发光峰比电流峰晚 1/8 周期",
+            "focus": "先对齐电流峰，再找发光峰",
+            "read": "横轴零点取在电流峰。比较一个周期内的两条曲线，发光峰出现在约 4.17 μs 处。30 kHz 对应周期约 33.33 μs。",
+            "caution": "两路信号独立归一化，不能从高度比较光强和电流的绝对大小。",
+            "plot": {
+              "x": "相对时间 (μs)",
+              "xt": [
+                -15,
+                -10,
+                -5,
+                0,
+                5,
+                10,
+                15,
+                20
+              ],
+              "y": "归一化幅值",
+              "yt": [
+                0,
+                0.25,
+                0.5,
+                0.75,
+                1
+              ],
+              "lines": [
+                {
+                  "label": "放电电流",
+                  "points": [
+                    [-15.0,0.12105],
+                    [-14.58333,0.13273],
+                    [-14.16667,0.14687],
+                    [-13.75,0.16336],
+                    [-13.33333,0.18212],
+                    [-12.91667,0.20303],
+                    [-12.5,0.22594],
+                    [-12.08333,0.25074],
+                    [-11.66667,0.27725],
+                    [-11.25,0.30533],
+                    [-10.83333,0.33478],
+                    [-10.41667,0.36545],
+                    [-10.0,0.39712],
+                    [-9.58333,0.42962],
+                    [-9.16667,0.46273],
+                    [-8.75,0.49626],
+                    [-8.33333,0.53],
+                    [-7.91667,0.56374],
+                    [-7.5,0.59727],
+                    [-7.08333,0.63038],
+                    [-6.66667,0.66288],
+                    [-6.25,0.69455],
+                    [-5.83333,0.72522],
+                    [-5.41667,0.75467],
+                    [-5.0,0.78275],
+                    [-4.58333,0.80926],
+                    [-4.16667,0.83406],
+                    [-3.75,0.85697],
+                    [-3.33333,0.87788],
+                    [-2.91667,0.89664],
+                    [-2.5,0.91313],
+                    [-2.08333,0.92727],
+                    [-1.66667,0.93895],
+                    [-1.25,0.94812],
+                    [-0.83333,0.95471],
+                    [-0.41667,0.95867],
+                    [0.0,0.96],
+                    [0.41667,0.95867],
+                    [0.83333,0.95471],
+                    [1.25,0.94812],
+                    [1.66667,0.93895],
+                    [2.08333,0.92727],
+                    [2.5,0.91313],
+                    [2.91667,0.89664],
+                    [3.33333,0.87788],
+                    [3.75,0.85697],
+                    [4.16667,0.83406],
+                    [4.58333,0.80926],
+                    [5.0,0.78275],
+                    [5.41667,0.75467],
+                    [5.83333,0.72522],
+                    [6.25,0.69455],
+                    [6.66667,0.66288],
+                    [7.08333,0.63038],
+                    [7.5,0.59727],
+                    [7.91667,0.56374],
+                    [8.33333,0.53],
+                    [8.75,0.49626],
+                    [9.16667,0.46273],
+                    [9.58333,0.42962],
+                    [10.0,0.39712],
+                    [10.41667,0.36545],
+                    [10.83333,0.33478],
+                    [11.25,0.30533],
+                    [11.66667,0.27725],
+                    [12.08333,0.25074],
+                    [12.5,0.22594],
+                    [12.91667,0.20303],
+                    [13.33333,0.18212],
+                    [13.75,0.16336],
+                    [14.16667,0.14687],
+                    [14.58333,0.13273],
+                    [15.0,0.12105],
+                    [15.41667,0.11188],
+                    [15.83333,0.10529],
+                    [16.25,0.10133],
+                    [16.66667,0.1],
+                    [17.08333,0.10133],
+                    [17.5,0.10529],
+                    [17.91667,0.11188],
+                    [18.33333,0.12105],
+                    [18.75,0.13273],
+                    [19.16667,0.14687],
+                    [19.58333,0.16336],
+                    [20.0,0.18212]
+                  ],
+                  "style": "line"
+                },
+                {
+                  "label": "发光强度",
+                  "points": [
+                    [-15.0,0.14687],
+                    [-14.58333,0.13273],
+                    [-14.16667,0.12105],
+                    [-13.75,0.11188],
+                    [-13.33333,0.10529],
+                    [-12.91667,0.10133],
+                    [-12.5,0.1],
+                    [-12.08333,0.10133],
+                    [-11.66667,0.10529],
+                    [-11.25,0.11188],
+                    [-10.83333,0.12105],
+                    [-10.41667,0.13273],
+                    [-10.0,0.14687],
+                    [-9.58333,0.16336],
+                    [-9.16667,0.18212],
+                    [-8.75,0.20303],
+                    [-8.33333,0.22594],
+                    [-7.91667,0.25074],
+                    [-7.5,0.27725],
+                    [-7.08333,0.30533],
+                    [-6.66667,0.33478],
+                    [-6.25,0.36545],
+                    [-5.83333,0.39712],
+                    [-5.41667,0.42962],
+                    [-5.0,0.46273],
+                    [-4.58333,0.49626],
+                    [-4.16667,0.53],
+                    [-3.75,0.56374],
+                    [-3.33333,0.59727],
+                    [-2.91667,0.63038],
+                    [-2.5,0.66288],
+                    [-2.08333,0.69455],
+                    [-1.66667,0.72522],
+                    [-1.25,0.75467],
+                    [-0.83333,0.78275],
+                    [-0.41667,0.80926],
+                    [0.0,0.83406],
+                    [0.41667,0.85697],
+                    [0.83333,0.87788],
+                    [1.25,0.89664],
+                    [1.66667,0.91313],
+                    [2.08333,0.92727],
+                    [2.5,0.93895],
+                    [2.91667,0.94812],
+                    [3.33333,0.95471],
+                    [3.75,0.95867],
+                    [4.16667,0.96],
+                    [4.58333,0.95867],
+                    [5.0,0.95471],
+                    [5.41667,0.94812],
+                    [5.83333,0.93895],
+                    [6.25,0.92727],
+                    [6.66667,0.91313],
+                    [7.08333,0.89664],
+                    [7.5,0.87788],
+                    [7.91667,0.85697],
+                    [8.33333,0.83406],
+                    [8.75,0.80926],
+                    [9.16667,0.78275],
+                    [9.58333,0.75467],
+                    [10.0,0.72522],
+                    [10.41667,0.69455],
+                    [10.83333,0.66288],
+                    [11.25,0.63038],
+                    [11.66667,0.59727],
+                    [12.08333,0.56374],
+                    [12.5,0.53],
+                    [12.91667,0.49626],
+                    [13.33333,0.46273],
+                    [13.75,0.42962],
+                    [14.16667,0.39712],
+                    [14.58333,0.36545],
+                    [15.0,0.33478],
+                    [15.41667,0.30533],
+                    [15.83333,0.27725],
+                    [16.25,0.25074],
+                    [16.66667,0.22594],
+                    [17.08333,0.20303],
+                    [17.5,0.18212],
+                    [17.91667,0.16336],
+                    [18.33333,0.14687],
+                    [18.75,0.13273],
+                    [19.16667,0.12105],
+                    [19.58333,0.11188],
+                    [20.0,0.10529]
+                  ],
+                  "style": "line"
+                }
+              ]
+            }
+          },
+          {
+            "n": 3,
+            "part": "b",
+            "panels": "b",
+            "title": "两路主峰都在 30 kHz",
+            "focus": "功率谱能否直接读出相位差？",
+            "read": "两组信号去除直流分量后，在 30 kHz 处都有主峰。时间平移改变相位，单路功率谱不会保留这部分信息。",
+            "caution": "这组示例给出理想线谱。处理实测信号可进一步看互谱相位与相干性。",
+            "plot": {
+              "x": "频率 (kHz)",
+              "xt": [
+                0,
+                15,
+                30,
+                45,
+                60
+              ],
+              "y": "归一化谱功率",
+              "yt": [
+                0,
+                0.25,
+                0.5,
+                0.75,
+                1,
+                1.25
+              ],
+              "lines": [
+                {
+                  "label": "放电电流",
+                  "points": [
+                    [30,1]
+                  ],
+                  "style": "bar"
+                },
+                {
+                  "label": "发光强度",
+                  "points": [
+                    [30,1]
+                  ],
+                  "style": "bar"
+                }
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "id": "sample-3",
@@ -338,7 +890,7 @@ body{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",s
       "type": "pdf",
       "year": "2025",
       "journal": "Journal of Electric Propulsion",
-      "note": "用高速图像追踪点火前后的发光区域，并与电压变化对照。",
+      "note": "",
       "aliases": [
         "阴极点火",
         "高速摄影",
@@ -351,7 +903,192 @@ body{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",s
       "path": "论文/阴极/2025 - 空心阴极点火过程中的放电形态.pdf",
       "folder": "论文/阴极",
       "related": [],
-      "preview": "对比空心阴极点火过程中出口附近的发光图像与电压波形。按首次发光、放电扩展和稳定维持三个阶段整理数据，用同一时间轴标注图像变化与电压转折点。"
+      "preview": "",
+      "guide": {
+        "kind": "点火时序",
+        "heading": "阴极首次发光后，放电何时稳定？",
+        "lead": "以首次发光为零点，电压在约 8 μs 时快速下降，发光区到约 24 μs 才接近稳定宽度。两个信号给出的特征时刻不同。",
+        "highlight": "约 24 μs 才接近稳定宽度",
+        "method": "在同一时钟下记录电压和发光区宽度。示例按固定亮度阈值定义发光边界，用电压下降最快的时刻作为电学参照。",
+        "limit": "首次发光、放电电压下降和发光区域稳定是三种不同判据。改变曝光或阈值可能改变观测时刻。",
+        "figs": [
+          {
+            "n": 4,
+            "part": "a",
+            "panels": "a",
+            "title": "8 μs 附近电压降得最快",
+            "focus": "如何定位电压转折？",
+            "read": "在共同时间轴上找电压曲线最陡的下降段。这里电压由约 240 V 过渡到 40 V，转折中心约为 8 μs。",
+            "caution": "电压转折只标出电路响应的特征时刻，还需和发光区域变化对照。",
+            "plot": {
+              "x": "首次发光后 (μs)",
+              "xt": [
+                0,
+                8,
+                16,
+                24,
+                32,
+                40
+              ],
+              "y": "电压 (V)",
+              "yt": [
+                0,
+                50,
+                100,
+                150,
+                200,
+                250
+              ],
+              "lines": [
+                {
+                  "label": "端电压",
+                  "points": [
+                    [0.0,239.66824],
+                    [0.8,239.37176],
+                    [1.6,238.8119],
+                    [2.4,237.75872],
+                    [3.2,235.79173],
+                    [4.0,232.16686],
+                    [4.8,225.64849],
+                    [5.6,214.42769],
+                    [6.4,196.48996],
+                    [7.2,170.95069],
+                    [8.0,140.0],
+                    [8.8,109.04931],
+                    [9.6,83.51004],
+                    [10.4,65.57231],
+                    [11.2,54.35151],
+                    [12.0,47.83314],
+                    [12.8,44.20827],
+                    [13.6,42.24128],
+                    [14.4,41.1881],
+                    [15.2,40.62824],
+                    [16.0,40.33176],
+                    [16.8,40.17507],
+                    [17.6,40.09235],
+                    [18.4,40.04871],
+                    [19.2,40.02569],
+                    [20.0,40.01354],
+                    [20.8,40.00714],
+                    [21.6,40.00377],
+                    [22.4,40.00199],
+                    [23.2,40.00105],
+                    [24.0,40.00055],
+                    [24.8,40.00029],
+                    [25.6,40.00015],
+                    [26.4,40.00008],
+                    [27.2,40.00004],
+                    [28.0,40.00002],
+                    [28.8,40.00001],
+                    [29.6,40.00001],
+                    [30.4,40.0],
+                    [31.2,40.0],
+                    [32.0,40.0],
+                    [32.8,40.0],
+                    [33.6,40.0],
+                    [34.4,40.0],
+                    [35.2,40.0],
+                    [36.0,40.0],
+                    [36.8,40.0],
+                    [37.6,40.0],
+                    [38.4,40.0],
+                    [39.2,40.0],
+                    [40.0,40.0]
+                  ],
+                  "style": "line"
+                }
+              ]
+            }
+          },
+          {
+            "n": 4,
+            "part": "b",
+            "panels": "b",
+            "title": "约 24 μs 后宽度趋稳",
+            "focus": "电压转折时，发光区还在扩大吗？",
+            "read": "发光区的宽度在 8 μs 时仍明显增加，随后逐渐接近 3 mm。24 μs 之后曲线趋于平缓。",
+            "caution": "发光区宽度取决于像素标定和阈值，不能仅据此推断电子密度。",
+            "plot": {
+              "x": "首次发光后 (μs)",
+              "xt": [
+                0,
+                8,
+                16,
+                24,
+                32,
+                40
+              ],
+              "y": "发光区宽度 (mm)",
+              "yt": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "lines": [
+                {
+                  "label": "发光区",
+                  "points": [
+                    [0.0,0.3],
+                    [0.8,0.63703],
+                    [1.6,0.93199],
+                    [2.4,1.19014],
+                    [3.2,1.41606],
+                    [4.0,1.61377],
+                    [4.8,1.78681],
+                    [5.6,1.93825],
+                    [6.4,2.07078],
+                    [7.2,2.18678],
+                    [8.0,2.28829],
+                    [8.8,2.37713],
+                    [9.6,2.45488],
+                    [10.4,2.52292],
+                    [11.2,2.58248],
+                    [12.0,2.63459],
+                    [12.8,2.68021],
+                    [13.6,2.72013],
+                    [14.4,2.75506],
+                    [15.2,2.78564],
+                    [16.0,2.81239],
+                    [16.8,2.83581],
+                    [17.6,2.85631],
+                    [18.4,2.87424],
+                    [19.2,2.88994],
+                    [20.0,2.90368],
+                    [20.8,2.9157],
+                    [21.6,2.92623],
+                    [22.4,2.93543],
+                    [23.2,2.94349],
+                    [24.0,2.95055],
+                    [24.8,2.95672],
+                    [25.6,2.96212],
+                    [26.4,2.96685],
+                    [27.2,2.97099],
+                    [28.0,2.97461],
+                    [28.8,2.97778],
+                    [29.6,2.98055],
+                    [30.4,2.98298],
+                    [31.2,2.98511],
+                    [32.0,2.98696],
+                    [32.8,2.98859],
+                    [33.6,2.99002],
+                    [34.4,2.99126],
+                    [35.2,2.99235],
+                    [36.0,2.99331],
+                    [36.8,2.99414],
+                    [37.6,2.99487],
+                    [38.4,2.99551],
+                    [39.2,2.99607],
+                    [40.0,2.99656]
+                  ],
+                  "style": "line"
+                }
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "id": "sample-4",
@@ -365,7 +1102,7 @@ body{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",s
       "type": "pdf",
       "year": "2025",
       "journal": "Physics of Plasmas",
-      "note": "将模拟过程按波谱变化分段，比较各阶段的主导模态。",
+      "note": "",
       "aliases": [
         "EDI发展阶段",
         "波间耦合",
@@ -381,7 +1118,312 @@ body{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",s
       "path": "论文/不稳定性/2025 - 电子漂移不稳定性的演化与波间耦合.pdf",
       "folder": "论文/不稳定性",
       "related": [],
-      "preview": "从粒子模拟中提取方位向电场的时空分布，分时段计算频率与波数谱。通过比较主峰及其邻近模态的变化，讨论漂移不稳定性从线性增长到趋于饱和时的波间耦合。"
+      "preview": "",
+      "guide": {
+        "kind": "粒子模拟",
+        "heading": "主峰从高阶移到低阶，能说明传能吗？",
+        "lead": "示例中，周向电场的主导模态由 m = 6 转到 m = 2。低阶模态增强的同时高阶模态减弱，但这两条趋势还不能确定能量传递方向。",
+        "highlight": "由 m = 6 转到 m = 2",
+        "method": "把同一周期域内的周向电场分解为空间傅里叶模态，使用共同的参考谱强度比较 3 μs 和 8 μs 这两个时刻，再看两条时间序列。",
+        "limit": "同一时刻的空间谱不能给出频率。判定波间传能方向还需要有符号的非线性能量转移项及能量收支。",
+        "figs": [
+          {
+            "n": 5,
+            "part": "",
+            "panels": "",
+            "title": "高阶减弱时低阶增强",
+            "focus": "一升一降是否意味着直接耦合？",
+            "read": "两条线取自同一组周向空间谱。约 5 μs 时，m = 2 的强度逐渐超过 m = 6。",
+            "caution": "二者可能同时受背景变化影响。只凭模态强度的反向变化，无法排除其他驱动和耗散。",
+            "plot": {
+              "x": "时间 (μs)",
+              "xt": [
+                0,
+                2,
+                4,
+                6,
+                8,
+                10
+              ],
+              "y": "相对谱强度",
+              "yt": [
+                0,
+                0.25,
+                0.5,
+                0.75,
+                1,
+                1.25
+              ],
+              "lines": [
+                {
+                  "label": "m = 6",
+                  "points": [
+                    [0.0,0.00034],
+                    [0.125,0.00055],
+                    [0.25,0.00091],
+                    [0.375,0.0015],
+                    [0.5,0.00247],
+                    [0.625,0.00407],
+                    [0.75,0.00669],
+                    [0.875,0.01099],
+                    [1.0,0.01799],
+                    [1.125,0.02931],
+                    [1.25,0.04742],
+                    [1.375,0.07585],
+                    [1.5,0.11918],
+                    [1.625,0.18238],
+                    [1.75,0.26886],
+                    [1.875,0.37738],
+                    [2.0,0.49972],
+                    [2.125,0.62198],
+                    [2.25,0.7303],
+                    [2.375,0.81644],
+                    [2.5,0.87914],
+                    [2.625,0.9218],
+                    [2.75,0.94932],
+                    [2.875,0.96622],
+                    [3.0,0.97592],
+                    [3.125,0.98075],
+                    [3.25,0.98215],
+                    [3.375,0.98091],
+                    [3.5,0.97736],
+                    [3.625,0.97151],
+                    [3.75,0.96308],
+                    [3.875,0.95161],
+                    [4.0,0.93647],
+                    [4.125,0.9169],
+                    [4.25,0.89208],
+                    [4.375,0.86129],
+                    [4.5,0.82404],
+                    [4.625,0.7803],
+                    [4.75,0.73069],
+                    [4.875,0.67657],
+                    [5.0,0.62],
+                    [5.125,0.56342],
+                    [5.25,0.5093],
+                    [5.375,0.45968],
+                    [5.5,0.41592],
+                    [5.625,0.37864],
+                    [5.75,0.34781],
+                    [5.875,0.32291],
+                    [6.0,0.30321],
+                    [6.125,0.28786],
+                    [6.25,0.27604],
+                    [6.375,0.26703],
+                    [6.5,0.26021],
+                    [6.625,0.25508],
+                    [6.75,0.25123],
+                    [6.875,0.24835],
+                    [7.0,0.2462],
+                    [7.125,0.24461],
+                    [7.25,0.24342],
+                    [7.375,0.24253],
+                    [7.5,0.24188],
+                    [7.625,0.24139],
+                    [7.75,0.24103],
+                    [7.875,0.24077],
+                    [8.0,0.24057],
+                    [8.125,0.24042],
+                    [8.25,0.24031],
+                    [8.375,0.24023],
+                    [8.5,0.24017],
+                    [8.625,0.24013],
+                    [8.75,0.24009],
+                    [8.875,0.24007],
+                    [9.0,0.24005],
+                    [9.125,0.24004],
+                    [9.25,0.24003],
+                    [9.375,0.24002],
+                    [9.5,0.24002],
+                    [9.625,0.24001],
+                    [9.75,0.24001],
+                    [9.875,0.24001],
+                    [10.0,0.24]
+                  ],
+                  "style": "line"
+                },
+                {
+                  "label": "m = 2",
+                  "points": [
+                    [0.0,0.08],
+                    [0.125,0.08001],
+                    [0.25,0.08001],
+                    [0.375,0.08001],
+                    [0.5,0.08002],
+                    [0.625,0.08002],
+                    [0.75,0.08003],
+                    [0.875,0.08004],
+                    [1.0,0.08005],
+                    [1.125,0.08007],
+                    [1.25,0.0801],
+                    [1.375,0.08013],
+                    [1.5,0.08018],
+                    [1.625,0.08024],
+                    [1.75,0.08033],
+                    [1.875,0.08044],
+                    [2.0,0.0806],
+                    [2.125,0.08081],
+                    [2.25,0.08109],
+                    [2.375,0.08147],
+                    [2.5,0.08198],
+                    [2.625,0.08267],
+                    [2.75,0.0836],
+                    [2.875,0.08485],
+                    [3.0,0.08653],
+                    [3.125,0.08879],
+                    [3.25,0.09182],
+                    [3.375,0.09587],
+                    [3.5,0.10128],
+                    [3.625,0.10846],
+                    [3.75,0.11794],
+                    [3.875,0.13038],
+                    [4.0,0.14654],
+                    [4.125,0.16728],
+                    [4.25,0.19348],
+                    [4.375,0.22594],
+                    [4.5,0.26518],
+                    [4.625,0.31124],
+                    [4.75,0.36347],
+                    [4.875,0.42045],
+                    [5.0,0.48],
+                    [5.125,0.53955],
+                    [5.25,0.59653],
+                    [5.375,0.64876],
+                    [5.5,0.69482],
+                    [5.625,0.73406],
+                    [5.75,0.76652],
+                    [5.875,0.79272],
+                    [6.0,0.81346],
+                    [6.125,0.82962],
+                    [6.25,0.84206],
+                    [6.375,0.85154],
+                    [6.5,0.85872],
+                    [6.625,0.86413],
+                    [6.75,0.86818],
+                    [6.875,0.87121],
+                    [7.0,0.87347],
+                    [7.125,0.87515],
+                    [7.25,0.8764],
+                    [7.375,0.87733],
+                    [7.5,0.87802],
+                    [7.625,0.87853],
+                    [7.75,0.87891],
+                    [7.875,0.87919],
+                    [8.0,0.8794],
+                    [8.125,0.87956],
+                    [8.25,0.87967],
+                    [8.375,0.87976],
+                    [8.5,0.87982],
+                    [8.625,0.87987],
+                    [8.75,0.8799],
+                    [8.875,0.87993],
+                    [9.0,0.87995],
+                    [9.125,0.87996],
+                    [9.25,0.87997],
+                    [9.375,0.87998],
+                    [9.5,0.87998],
+                    [9.625,0.87999],
+                    [9.75,0.87999],
+                    [9.875,0.87999],
+                    [10.0,0.88]
+                  ],
+                  "style": "line"
+                }
+              ]
+            }
+          },
+          {
+            "n": 4,
+            "part": "a",
+            "panels": "a",
+            "title": "3 μs 时 m = 6 最强",
+            "focus": "哪一阶周向模态最强？",
+            "read": "横轴是周向模态数 m，每一根柱子对应一个空间傅里叶模态。在 3 μs 时，m = 6 的柱子最高。",
+            "caution": "峰值位置给出主导空间尺度，波模身份需结合时空色散关系和背景参数确定。",
+            "plot": {
+              "x": "周向模态数 m",
+              "xt": [
+                0,
+                2,
+                4,
+                6,
+                8,
+                10
+              ],
+              "y": "相对谱强度",
+              "yt": [
+                0,
+                0.25,
+                0.5,
+                0.75,
+                1,
+                1.25
+              ],
+              "lines": [
+                {
+                  "label": "3 μs",
+                  "points": [
+                    [1,0.09],
+                    [2,0.08653],
+                    [3,0.08],
+                    [4,0.2],
+                    [5,0.36],
+                    [6,0.97592],
+                    [7,0.31],
+                    [8,0.13]
+                  ],
+                  "style": "bar"
+                }
+              ]
+            }
+          },
+          {
+            "n": 4,
+            "part": "b",
+            "panels": "b",
+            "title": "8 μs 时 m = 2 最强",
+            "focus": "哪一阶周向模态最强？",
+            "read": "横轴是周向模态数 m，每一根柱子对应一个空间傅里叶模态。在 8 μs 时，m = 2 的柱子最高。",
+            "caution": "峰值位置给出主导空间尺度，波模身份需结合时空色散关系和背景参数确定。",
+            "plot": {
+              "x": "周向模态数 m",
+              "xt": [
+                0,
+                2,
+                4,
+                6,
+                8,
+                10
+              ],
+              "y": "相对谱强度",
+              "yt": [
+                0,
+                0.25,
+                0.5,
+                0.75,
+                1,
+                1.25
+              ],
+              "lines": [
+                {
+                  "label": "8 μs",
+                  "points": [
+                    [1,0.4],
+                    [2,0.8794],
+                    [3,0.46],
+                    [4,0.21],
+                    [5,0.15],
+                    [6,0.24057],
+                    [7,0.13],
+                    [8,0.07]
+                  ],
+                  "style": "bar"
+                }
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "id": "sample-5",
@@ -395,7 +1437,7 @@ body{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",s
       "type": "pdf",
       "year": "2024",
       "journal": "Journal of Applied Physics",
-      "note": "对照方位向发光图和电子电流，标出辐条经过探针的时刻。",
+      "note": "",
       "aliases": [
         "旋转辐条",
         "电子电流",
@@ -409,7 +1451,395 @@ body{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",s
       "path": "论文/推力器/2024 - 旋转辐条与电子输运的同步观测.pdf",
       "folder": "论文/推力器",
       "related": [],
-      "preview": "将高速相机获得的方位向图像与局部电子电流记录同步，用辐条经过测量位置的时刻作触发点。统计多次经过时的电流扰动，比较不同方位位置的相位关系。"
+      "preview": "",
+      "guide": {
+        "kind": "方位向测量",
+        "heading": "相隔 90° 的两处发光峰相差多久？",
+        "lead": "相隔 90° 的两个测点依次出现发光峰，间隔为 8 μs。若只有一条匀速旋转的辐条，则转一周需 32 μs。局部电流峰也出现在辐条经过附近。",
+        "highlight": "间隔为 8 μs",
+        "method": "比较两处发光序列的时间差，再以第一处亮度峰为参考，叠加该位置的电流记录。",
+        "limit": "多条辐条可能产生相似的时延。由两个测点推断完整周期，需要先检验模态数和转速。",
+        "figs": [
+          {
+            "n": 2,
+            "part": "",
+            "panels": "",
+            "title": "相隔 90°，峰值相差 8 μs",
+            "focus": "怎样从时延估计旋转周期？",
+            "read": "两个测点分别在 0 和 8 μs 附近达到峰值。若结构匀速转动，每转过 90° 耗时 8 μs，四段相加得到一周的时间。",
+            "caution": "这个计算依赖单辐条假设。重复结构或方向不明都会造成歧义。",
+            "plot": {
+              "x": "相对时间 (μs)",
+              "xt": [
+                -8,
+                0,
+                8,
+                16,
+                24,
+                32,
+                40
+              ],
+              "y": "归一化光强",
+              "yt": [
+                0,
+                0.25,
+                0.5,
+                0.75,
+                1
+              ],
+              "lines": [
+                {
+                  "label": "0°",
+                  "points": [
+                    [-8.0,0.14888],
+                    [-7.5,0.18729],
+                    [-7.0,0.23135],
+                    [-6.5,0.28078],
+                    [-6.0,0.33506],
+                    [-5.5,0.39335],
+                    [-5.0,0.45457],
+                    [-4.5,0.51737],
+                    [-4.0,0.58021],
+                    [-3.5,0.64138],
+                    [-3.0,0.69912],
+                    [-2.5,0.75165],
+                    [-2.0,0.79729],
+                    [-1.5,0.83452],
+                    [-1.0,0.86209],
+                    [-0.5,0.87902],
+                    [0.0,0.88474],
+                    [0.5,0.87902],
+                    [1.0,0.86209],
+                    [1.5,0.83452],
+                    [2.0,0.79729],
+                    [2.5,0.75165],
+                    [3.0,0.69912],
+                    [3.5,0.64138],
+                    [4.0,0.58021],
+                    [4.5,0.51737],
+                    [5.0,0.45457],
+                    [5.5,0.39335],
+                    [6.0,0.33506],
+                    [6.5,0.28078],
+                    [7.0,0.23135],
+                    [7.5,0.18729],
+                    [8.0,0.14888],
+                    [8.5,0.11611],
+                    [9.0,0.08878],
+                    [9.5,0.06652],
+                    [10.0,0.04881],
+                    [10.5,0.03506],
+                    [11.0,0.02467],
+                    [11.5,0.01702],
+                    [12.0,0.01153],
+                    [12.5,0.00772],
+                    [13.0,0.00513],
+                    [13.5,0.00343],
+                    [14.0,0.00234],
+                    [14.5,0.00166],
+                    [15.0,0.00127],
+                    [15.5,0.00106],
+                    [16.0,0.001],
+                    [16.5,0.00106],
+                    [17.0,0.00127],
+                    [17.5,0.00166],
+                    [18.0,0.00234],
+                    [18.5,0.00343],
+                    [19.0,0.00513],
+                    [19.5,0.00772],
+                    [20.0,0.01153],
+                    [20.5,0.01702],
+                    [21.0,0.02467],
+                    [21.5,0.03506],
+                    [22.0,0.04881],
+                    [22.5,0.06652],
+                    [23.0,0.08878],
+                    [23.5,0.11611],
+                    [24.0,0.14888],
+                    [24.5,0.18729],
+                    [25.0,0.23135],
+                    [25.5,0.28078],
+                    [26.0,0.33506],
+                    [26.5,0.39335],
+                    [27.0,0.45457],
+                    [27.5,0.51737],
+                    [28.0,0.58021],
+                    [28.5,0.64138],
+                    [29.0,0.69912],
+                    [29.5,0.75165],
+                    [30.0,0.79729],
+                    [30.5,0.83452],
+                    [31.0,0.86209],
+                    [31.5,0.87902],
+                    [32.0,0.88474],
+                    [32.5,0.87902],
+                    [33.0,0.86209],
+                    [33.5,0.83452],
+                    [34.0,0.79729],
+                    [34.5,0.75165],
+                    [35.0,0.69912],
+                    [35.5,0.64138],
+                    [36.0,0.58021],
+                    [36.5,0.51737],
+                    [37.0,0.45457],
+                    [37.5,0.39335],
+                    [38.0,0.33506],
+                    [38.5,0.28078],
+                    [39.0,0.23135],
+                    [39.5,0.18729],
+                    [40.0,0.14888]
+                  ],
+                  "style": "line"
+                },
+                {
+                  "label": "90°",
+                  "points": [
+                    [-8.0,0.001],
+                    [-7.5,0.00106],
+                    [-7.0,0.00127],
+                    [-6.5,0.00166],
+                    [-6.0,0.00234],
+                    [-5.5,0.00343],
+                    [-5.0,0.00513],
+                    [-4.5,0.00772],
+                    [-4.0,0.01153],
+                    [-3.5,0.01702],
+                    [-3.0,0.02467],
+                    [-2.5,0.03506],
+                    [-2.0,0.04881],
+                    [-1.5,0.06652],
+                    [-1.0,0.08878],
+                    [-0.5,0.11611],
+                    [0.0,0.14888],
+                    [0.5,0.18729],
+                    [1.0,0.23135],
+                    [1.5,0.28078],
+                    [2.0,0.33506],
+                    [2.5,0.39335],
+                    [3.0,0.45457],
+                    [3.5,0.51737],
+                    [4.0,0.58021],
+                    [4.5,0.64138],
+                    [5.0,0.69912],
+                    [5.5,0.75165],
+                    [6.0,0.79729],
+                    [6.5,0.83452],
+                    [7.0,0.86209],
+                    [7.5,0.87902],
+                    [8.0,0.88474],
+                    [8.5,0.87902],
+                    [9.0,0.86209],
+                    [9.5,0.83452],
+                    [10.0,0.79729],
+                    [10.5,0.75165],
+                    [11.0,0.69912],
+                    [11.5,0.64138],
+                    [12.0,0.58021],
+                    [12.5,0.51737],
+                    [13.0,0.45457],
+                    [13.5,0.39335],
+                    [14.0,0.33506],
+                    [14.5,0.28078],
+                    [15.0,0.23135],
+                    [15.5,0.18729],
+                    [16.0,0.14888],
+                    [16.5,0.11611],
+                    [17.0,0.08878],
+                    [17.5,0.06652],
+                    [18.0,0.04881],
+                    [18.5,0.03506],
+                    [19.0,0.02467],
+                    [19.5,0.01702],
+                    [20.0,0.01153],
+                    [20.5,0.00772],
+                    [21.0,0.00513],
+                    [21.5,0.00343],
+                    [22.0,0.00234],
+                    [22.5,0.00166],
+                    [23.0,0.00127],
+                    [23.5,0.00106],
+                    [24.0,0.001],
+                    [24.5,0.00106],
+                    [25.0,0.00127],
+                    [25.5,0.00166],
+                    [26.0,0.00234],
+                    [26.5,0.00343],
+                    [27.0,0.00513],
+                    [27.5,0.00772],
+                    [28.0,0.01153],
+                    [28.5,0.01702],
+                    [29.0,0.02467],
+                    [29.5,0.03506],
+                    [30.0,0.04881],
+                    [30.5,0.06652],
+                    [31.0,0.08878],
+                    [31.5,0.11611],
+                    [32.0,0.14888],
+                    [32.5,0.18729],
+                    [33.0,0.23135],
+                    [33.5,0.28078],
+                    [34.0,0.33506],
+                    [34.5,0.39335],
+                    [35.0,0.45457],
+                    [35.5,0.51737],
+                    [36.0,0.58021],
+                    [36.5,0.64138],
+                    [37.0,0.69912],
+                    [37.5,0.75165],
+                    [38.0,0.79729],
+                    [38.5,0.83452],
+                    [39.0,0.86209],
+                    [39.5,0.87902],
+                    [40.0,0.88474]
+                  ],
+                  "style": "line"
+                }
+              ]
+            }
+          },
+          {
+            "n": 4,
+            "part": "",
+            "panels": "",
+            "title": "局部电流峰接近发光峰",
+            "focus": "同一位置的两路信号怎样对齐？",
+            "read": "以第一处发光最强的时刻为零点，比较附近的局部电流。示例里两路峰值相近，宽度有所差别。",
+            "caution": "局部信号同步不代表整台装置的电子输运都来自这条辐条。",
+            "plot": {
+              "x": "相对时间 (μs)",
+              "xt": [
+                -12,
+                -8,
+                -4,
+                0,
+                4,
+                8,
+                12
+              ],
+              "y": "归一化幅值",
+              "yt": [
+                0,
+                0.25,
+                0.5,
+                0.75,
+                1
+              ],
+              "lines": [
+                {
+                  "label": "发光",
+                  "points": [
+                    [-12.0,0.01153],
+                    [-11.5,0.01702],
+                    [-11.0,0.02467],
+                    [-10.5,0.03506],
+                    [-10.0,0.04881],
+                    [-9.5,0.06652],
+                    [-9.0,0.08878],
+                    [-8.5,0.11611],
+                    [-8.0,0.14888],
+                    [-7.5,0.18729],
+                    [-7.0,0.23135],
+                    [-6.5,0.28078],
+                    [-6.0,0.33506],
+                    [-5.5,0.39335],
+                    [-5.0,0.45457],
+                    [-4.5,0.51737],
+                    [-4.0,0.58021],
+                    [-3.5,0.64138],
+                    [-3.0,0.69912],
+                    [-2.5,0.75165],
+                    [-2.0,0.79729],
+                    [-1.5,0.83452],
+                    [-1.0,0.86209],
+                    [-0.5,0.87902],
+                    [0.0,0.88474],
+                    [0.5,0.87902],
+                    [1.0,0.86209],
+                    [1.5,0.83452],
+                    [2.0,0.79729],
+                    [2.5,0.75165],
+                    [3.0,0.69912],
+                    [3.5,0.64138],
+                    [4.0,0.58021],
+                    [4.5,0.51737],
+                    [5.0,0.45457],
+                    [5.5,0.39335],
+                    [6.0,0.33506],
+                    [6.5,0.28078],
+                    [7.0,0.23135],
+                    [7.5,0.18729],
+                    [8.0,0.14888],
+                    [8.5,0.11611],
+                    [9.0,0.08878],
+                    [9.5,0.06652],
+                    [10.0,0.04881],
+                    [10.5,0.03506],
+                    [11.0,0.02467],
+                    [11.5,0.01702],
+                    [12.0,0.01153]
+                  ],
+                  "style": "line"
+                },
+                {
+                  "label": "电子电流",
+                  "points": [
+                    [-12.0,0.16],
+                    [-11.5,0.16001],
+                    [-11.0,0.16002],
+                    [-10.5,0.16005],
+                    [-10.0,0.16012],
+                    [-9.5,0.16026],
+                    [-9.0,0.16054],
+                    [-8.5,0.1611],
+                    [-8.0,0.16215],
+                    [-7.5,0.16404],
+                    [-7.0,0.16733],
+                    [-6.5,0.17282],
+                    [-6.0,0.18161],
+                    [-5.5,0.19513],
+                    [-5.0,0.21506],
+                    [-4.5,0.24318],
+                    [-4.0,0.28118],
+                    [-3.5,0.33019],
+                    [-3.0,0.39045],
+                    [-2.5,0.46087],
+                    [-2.0,0.53871],
+                    [-1.5,0.61959],
+                    [-1.0,0.69774],
+                    [-0.5,0.76662],
+                    [0.0,0.81978],
+                    [0.5,0.85187],
+                    [1.0,0.85949],
+                    [1.5,0.84183],
+                    [2.0,0.80079],
+                    [2.5,0.74061],
+                    [3.0,0.66722],
+                    [3.5,0.58722],
+                    [4.0,0.50692],
+                    [4.5,0.43162],
+                    [5.0,0.36503],
+                    [5.5,0.30922],
+                    [6.0,0.26471],
+                    [6.5,0.23084],
+                    [7.0,0.2062],
+                    [7.5,0.18906],
+                    [8.0,0.17762],
+                    [8.5,0.1703],
+                    [9.0,0.1658],
+                    [9.5,0.16315],
+                    [10.0,0.16165],
+                    [10.5,0.16083],
+                    [11.0,0.16041],
+                    [11.5,0.16019],
+                    [12.0,0.16009]
+                  ],
+                  "style": "line"
+                }
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "id": "sample-6",
@@ -423,7 +1853,7 @@ body{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",s
       "type": "pdf",
       "year": "2024",
       "journal": "Review of Scientific Instruments",
-      "note": "比较短时傅里叶变换和小波分析在短脉冲信号上的表现。",
+      "note": "",
       "aliases": [
         "时频分析",
         "探针噪声",
@@ -437,7 +1867,288 @@ body{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",s
       "path": "论文/诊断/2024 - 探针信号的时频分析与噪声处理.pdf",
       "folder": "论文/诊断",
       "related": [],
-      "preview": "将一段短脉冲信号叠加到不同噪声水平的背景上，分别采用短时傅里叶变换与连续小波变换估计信号的起止时刻，并比较窗长和尺度选择对识别结果的影响。"
+      "preview": "",
+      "guide": {
+        "kind": "合成信号",
+        "heading": "同一段短脉冲，为什么看起来变宽了？",
+        "lead": "对同一合成脉冲采用两种分析窗，示例中的峰值时刻都在 20 μs，时间剖面的半高全宽却从 4 μs 变成 12 μs。窗长会改变读到的持续时间。",
+        "highlight": "从 4 μs 变成 12 μs",
+        "method": "在固定频率上比较短窗和长窗的归一化时间剖面，并把两种噪声条件下的峰值时刻与已知输入对照。",
+        "limit": "这里用高斯曲线表示时频分析的示意剖面。宽度数值仅用于解释读图方法，不构成两种算法的性能排名。",
+        "figs": [
+          {
+            "n": 3,
+            "part": "a",
+            "panels": "a",
+            "title": "峰位相同，宽度相差三倍",
+            "focus": "怎样读半高全宽？",
+            "read": "在纵轴 0.5 处读左右交点。短窗剖面的交点是 18 和 22 μs，长窗剖面的交点是 14 和 26 μs。",
+            "caution": "先比较窗函数和归一化，再判断是否真有持续时间差异。",
+            "plot": {
+              "x": "时间 (μs)",
+              "xt": [
+                0,
+                10,
+                20,
+                30,
+                40
+              ],
+              "y": "归一化强度",
+              "yt": [
+                0,
+                0.25,
+                0.5,
+                0.75,
+                1,
+                1.25
+              ],
+              "lines": [
+                {
+                  "label": "短窗",
+                  "points": [
+                    [0.0,0.0],
+                    [0.5,0.0],
+                    [1.0,0.0],
+                    [1.5,0.0],
+                    [2.0,0.0],
+                    [2.5,0.0],
+                    [3.0,0.0],
+                    [3.5,0.0],
+                    [4.0,0.0],
+                    [4.5,0.0],
+                    [5.0,0.0],
+                    [5.5,0.0],
+                    [6.0,0.0],
+                    [6.5,0.0],
+                    [7.0,0.0],
+                    [7.5,0.0],
+                    [8.0,0.0],
+                    [8.5,0.0],
+                    [9.0,0.0],
+                    [9.5,0.0],
+                    [10.0,0.0],
+                    [10.5,0.0],
+                    [11.0,0.0],
+                    [11.5,0.0],
+                    [
+                      12.0,
+                      2e-05
+                    ],
+                    [
+                      12.5,
+                      6e-05
+                    ],
+                    [13.0,0.00021],
+                    [13.5,0.00066],
+                    [14.0,0.00195],
+                    [14.5,0.00529],
+                    [15.0,0.01314],
+                    [15.5,0.02993],
+                    [16.0,0.0625],
+                    [16.5,0.1197],
+                    [17.0,0.21022],
+                    [17.5,0.33856],
+                    [18.0,0.5],
+                    [18.5,0.67713],
+                    [19.0,0.8409],
+                    [19.5,0.9576],
+                    [20.0,1.0],
+                    [20.5,0.9576],
+                    [21.0,0.8409],
+                    [21.5,0.67713],
+                    [22.0,0.5],
+                    [22.5,0.33856],
+                    [23.0,0.21022],
+                    [23.5,0.1197],
+                    [24.0,0.0625],
+                    [24.5,0.02993],
+                    [25.0,0.01314],
+                    [25.5,0.00529],
+                    [26.0,0.00195],
+                    [26.5,0.00066],
+                    [27.0,0.00021],
+                    [
+                      27.5,
+                      6e-05
+                    ],
+                    [
+                      28.0,
+                      2e-05
+                    ],
+                    [28.5,0.0],
+                    [29.0,0.0],
+                    [29.5,0.0],
+                    [30.0,0.0],
+                    [30.5,0.0],
+                    [31.0,0.0],
+                    [31.5,0.0],
+                    [32.0,0.0],
+                    [32.5,0.0],
+                    [33.0,0.0],
+                    [33.5,0.0],
+                    [34.0,0.0],
+                    [34.5,0.0],
+                    [35.0,0.0],
+                    [35.5,0.0],
+                    [36.0,0.0],
+                    [36.5,0.0],
+                    [37.0,0.0],
+                    [37.5,0.0],
+                    [38.0,0.0],
+                    [38.5,0.0],
+                    [39.0,0.0],
+                    [39.5,0.0],
+                    [40.0,0.0]
+                  ],
+                  "style": "line"
+                },
+                {
+                  "label": "长窗",
+                  "points": [
+                    [0.0,0.00045],
+                    [0.5,0.00066],
+                    [1.0,0.00096],
+                    [1.5,0.00137],
+                    [2.0,0.00195],
+                    [2.5,0.00275],
+                    [3.0,0.00383],
+                    [3.5,0.00529],
+                    [4.0,0.00723],
+                    [4.5,0.0098],
+                    [5.0,0.01314],
+                    [5.5,0.01745],
+                    [6.0,0.02296],
+                    [6.5,0.02993],
+                    [7.0,0.03862],
+                    [7.5,0.04937],
+                    [8.0,0.0625],
+                    [8.5,0.07837],
+                    [9.0,0.09732],
+                    [9.5,0.1197],
+                    [10.0,0.14582],
+                    [10.5,0.17593],
+                    [11.0,0.21022],
+                    [11.5,0.2488],
+                    [12.0,0.29163],
+                    [12.5,0.33856],
+                    [13.0,0.38928],
+                    [13.5,0.44331],
+                    [14.0,0.5],
+                    [14.5,0.55854],
+                    [15.0,0.61795],
+                    [15.5,0.67713],
+                    [16.0,0.73487],
+                    [16.5,0.78989],
+                    [17.0,0.8409],
+                    [17.5,0.88662],
+                    [18.0,0.92587],
+                    [18.5,0.9576],
+                    [19.0,0.98093],
+                    [19.5,0.9952],
+                    [20.0,1.0],
+                    [20.5,0.9952],
+                    [21.0,0.98093],
+                    [21.5,0.9576],
+                    [22.0,0.92587],
+                    [22.5,0.88662],
+                    [23.0,0.8409],
+                    [23.5,0.78989],
+                    [24.0,0.73487],
+                    [24.5,0.67713],
+                    [25.0,0.61795],
+                    [25.5,0.55854],
+                    [26.0,0.5],
+                    [26.5,0.44331],
+                    [27.0,0.38928],
+                    [27.5,0.33856],
+                    [28.0,0.29163],
+                    [28.5,0.2488],
+                    [29.0,0.21022],
+                    [29.5,0.17593],
+                    [30.0,0.14582],
+                    [30.5,0.1197],
+                    [31.0,0.09732],
+                    [31.5,0.07837],
+                    [32.0,0.0625],
+                    [32.5,0.04937],
+                    [33.0,0.03862],
+                    [33.5,0.02993],
+                    [34.0,0.02296],
+                    [34.5,0.01745],
+                    [35.0,0.01314],
+                    [35.5,0.0098],
+                    [36.0,0.00723],
+                    [36.5,0.00529],
+                    [37.0,0.00383],
+                    [37.5,0.00275],
+                    [38.0,0.00195],
+                    [38.5,0.00137],
+                    [39.0,0.00096],
+                    [39.5,0.00066],
+                    [40.0,0.00045]
+                  ],
+                  "style": "line"
+                }
+              ]
+            }
+          },
+          {
+            "n": 4,
+            "part": "",
+            "panels": "",
+            "title": "噪声会扰动峰值时刻",
+            "focus": "逐次估出的峰值有多稳定？",
+            "read": "已知输入峰值在 20 μs。五次示例记录中，高噪声条件下的峰值估计更分散。",
+            "caution": "少量重复用于演示如何看离散程度。应扩大样本并报告不确定度，才能评价方法。",
+            "plot": {
+              "x": "记录序号",
+              "xt": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "y": "峰值时刻 (μs)",
+              "yt": [
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23
+              ],
+              "lines": [
+                {
+                  "label": "低噪声",
+                  "points": [
+                    [1,20.1],
+                    [2,19.9],
+                    [3,20.2],
+                    [4,19.8],
+                    [5,20.0]
+                  ],
+                  "style": "dots"
+                },
+                {
+                  "label": "高噪声",
+                  "points": [
+                    [1,18.7],
+                    [2,21.8],
+                    [3,19.1],
+                    [4,20.5],
+                    [5,22]
+                  ],
+                  "style": "dots"
+                }
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "id": "sample-7",
@@ -450,7 +2161,7 @@ body{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",s
       "type": "pdf",
       "year": "2023",
       "journal": "Plasma Sources Science and Technology",
-      "note": "改变采样长度，观察重建频谱中的主峰与旁瓣。",
+      "note": "",
       "aliases": [
         "离子声波",
         "PIC",
@@ -464,7 +2175,411 @@ body{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",s
       "path": "论文/模拟/2023 - 离子声波的粒子模拟与频谱重建.pdf",
       "folder": "论文/模拟",
       "related": [],
-      "preview": "在一维粒子模拟中记录电势与离子密度的扰动。截取不同长度的时间窗，比较重建频谱中主峰的宽度和旁瓣，区分由采样条件和波动本身造成的频谱变化。"
+      "preview": "",
+      "guide": {
+        "kind": "频谱重建",
+        "heading": "记录延长四倍，主峰为什么变窄？",
+        "lead": "在 1 MHz 单频参考信号上，把矩形观测窗从 5 μs 延长至 20 μs，主峰到第一零点的距离由 0.20 MHz 缩至 0.05 MHz，峰位不变。",
+        "highlight": "峰位不变",
+        "method": "为解释粒子模拟频谱中的窗效应，先用单频信号演示有限观测时长的影响。用共同的频率范围比较归一化窗谱。",
+        "limit": "图中示意的是单频参考信号。实测或模拟谱宽还可能随背景演化、阻尼和非线性过程而改变。",
+        "figs": [
+          {
+            "n": 2,
+            "part": "a",
+            "panels": "a",
+            "title": "5 μs 时第一零点相距 0.20 MHz",
+            "focus": "主峰两侧的第一个零点在哪？",
+            "read": "主峰在 1 MHz。5 μs 的矩形窗对应的第一零点在 0.80 和 1.20 MHz。峰中心到零点相距 0.20 MHz。",
+            "caution": "矩形窗下，单频信号的这一距离为 1/T。换用其他窗函数时需要重新计算。",
+            "plot": {
+              "x": "频率 (MHz)",
+              "xt": [
+                0.6,
+                0.8,
+                1,
+                1.2,
+                1.4
+              ],
+              "y": "归一化谱功率",
+              "yt": [
+                0,
+                0.25,
+                0.5,
+                0.75,
+                1,
+                1.25
+              ],
+              "lines": [
+                {
+                  "label": "T = 5 μs",
+                  "points": [
+                    [0.6,0.0],
+                    [0.605,0.00016],
+                    [0.61,0.00065],
+                    [0.615,0.00149],
+                    [0.62,0.00268],
+                    [0.625,0.00422],
+                    [0.63,0.0061],
+                    [0.635,0.00831],
+                    [0.64,0.0108],
+                    [0.645,0.01356],
+                    [0.65,0.01654],
+                    [0.655,0.01969],
+                    [0.66,0.02295],
+                    [0.665,0.02625],
+                    [0.67,0.02955],
+                    [0.675,0.03275],
+                    [0.68,0.0358],
+                    [0.685,0.03862],
+                    [0.69,0.04114],
+                    [0.695,0.0433],
+                    [0.7,0.04503],
+                    [0.705,0.04628],
+                    [0.71,0.04701],
+                    [0.715,0.04718],
+                    [0.72,0.04676],
+                    [0.725,0.04574],
+                    [0.73,0.04414],
+                    [0.735,0.04196],
+                    [0.74,0.03924],
+                    [0.745,0.03604],
+                    [0.75,0.03242],
+                    [0.755,0.02848],
+                    [0.76,0.02431],
+                    [0.765,0.02004],
+                    [0.77,0.01579],
+                    [0.775,0.01172],
+                    [0.78,0.008],
+                    [0.785,0.00478],
+                    [0.79,0.00225],
+                    [0.795,0.00059],
+                    [0.8,0.0],
+                    [0.805,0.00066],
+                    [0.81,0.00275],
+                    [0.815,0.00645],
+                    [0.82,0.01194],
+                    [0.825,0.01938],
+                    [0.83,0.0289],
+                    [0.835,0.04064],
+                    [0.84,0.0547],
+                    [0.845,0.07115],
+                    [0.85,0.09006],
+                    [0.855,0.11146],
+                    [0.86,0.13534],
+                    [0.865,0.16167],
+                    [0.87,0.19039],
+                    [0.875,0.2214],
+                    [0.88,0.25457],
+                    [0.885,0.28975],
+                    [0.89,0.32675],
+                    [0.895,0.36534],
+                    [0.9,0.40528],
+                    [0.905,0.4463],
+                    [0.91,0.48811],
+                    [0.915,0.53038],
+                    [0.92,0.57279],
+                    [0.925,0.61499],
+                    [0.93,0.65664],
+                    [0.935,0.69737],
+                    [0.94,0.73684],
+                    [0.945,0.77469],
+                    [0.95,0.81057],
+                    [0.955,0.84416],
+                    [0.96,0.87514],
+                    [0.965,0.90322],
+                    [0.97,0.92814],
+                    [0.975,0.94964],
+                    [0.98,0.96753],
+                    [0.985,0.98163],
+                    [0.99,0.9918],
+                    [0.995,0.99795],
+                    [1.0,1.0],
+                    [1.005,0.99795],
+                    [1.01,0.9918],
+                    [1.015,0.98163],
+                    [1.02,0.96753],
+                    [1.025,0.94964],
+                    [1.03,0.92814],
+                    [1.035,0.90322],
+                    [1.04,0.87514],
+                    [1.045,0.84416],
+                    [1.05,0.81057],
+                    [1.055,0.77469],
+                    [1.06,0.73684],
+                    [1.065,0.69737],
+                    [1.07,0.65664],
+                    [1.075,0.61499],
+                    [1.08,0.57279],
+                    [1.085,0.53038],
+                    [1.09,0.48811],
+                    [1.095,0.4463],
+                    [1.1,0.40528],
+                    [1.105,0.36534],
+                    [1.11,0.32675],
+                    [1.115,0.28975],
+                    [1.12,0.25457],
+                    [1.125,0.2214],
+                    [1.13,0.19039],
+                    [1.135,0.16167],
+                    [1.14,0.13534],
+                    [1.145,0.11146],
+                    [1.15,0.09006],
+                    [1.155,0.07115],
+                    [1.16,0.0547],
+                    [1.165,0.04064],
+                    [1.17,0.0289],
+                    [1.175,0.01938],
+                    [1.18,0.01194],
+                    [1.185,0.00645],
+                    [1.19,0.00275],
+                    [1.195,0.00066],
+                    [1.2,0.0],
+                    [1.205,0.00059],
+                    [1.21,0.00225],
+                    [1.215,0.00478],
+                    [1.22,0.008],
+                    [1.225,0.01172],
+                    [1.23,0.01579],
+                    [1.235,0.02004],
+                    [1.24,0.02431],
+                    [1.245,0.02848],
+                    [1.25,0.03242],
+                    [1.255,0.03604],
+                    [1.26,0.03924],
+                    [1.265,0.04196],
+                    [1.27,0.04414],
+                    [1.275,0.04574],
+                    [1.28,0.04676],
+                    [1.285,0.04718],
+                    [1.29,0.04701],
+                    [1.295,0.04628],
+                    [1.3,0.04503],
+                    [1.305,0.0433],
+                    [1.31,0.04114],
+                    [1.315,0.03862],
+                    [1.32,0.0358],
+                    [1.325,0.03275],
+                    [1.33,0.02955],
+                    [1.335,0.02625],
+                    [1.34,0.02295],
+                    [1.345,0.01969],
+                    [1.35,0.01654],
+                    [1.355,0.01356],
+                    [1.36,0.0108],
+                    [1.365,0.00831],
+                    [1.37,0.0061],
+                    [1.375,0.00422],
+                    [1.38,0.00268],
+                    [1.385,0.00149],
+                    [1.39,0.00065],
+                    [1.395,0.00016],
+                    [1.4,0.0]
+                  ],
+                  "style": "line"
+                }
+              ]
+            }
+          },
+          {
+            "n": 2,
+            "part": "b",
+            "panels": "b",
+            "title": "20 μs 时缩至 0.05 MHz",
+            "focus": "主峰两侧的第一个零点在哪？",
+            "read": "主峰在 1 MHz。20 μs 的矩形窗对应的第一零点在 0.95 和 1.05 MHz。峰中心到零点相距 0.05 MHz。",
+            "caution": "矩形窗下，单频信号的这一距离为 1/T。换用其他窗函数时需要重新计算。",
+            "plot": {
+              "x": "频率 (MHz)",
+              "xt": [
+                0.6,
+                0.8,
+                1,
+                1.2,
+                1.4
+              ],
+              "y": "归一化谱功率",
+              "yt": [
+                0,
+                0.25,
+                0.5,
+                0.75,
+                1,
+                1.25
+              ],
+              "lines": [
+                {
+                  "label": "T = 20 μs",
+                  "points": [
+                    [0.6,0.0],
+                    [0.605,0.00016],
+                    [0.61,0.00058],
+                    [0.615,0.00112],
+                    [0.62,0.00159],
+                    [0.625,0.0018],
+                    [0.63,0.00167],
+                    [0.635,0.00124],
+                    [0.64,0.00068],
+                    [0.645,0.00019],
+                    [0.65,0.0],
+                    [0.655,0.0002],
+                    [0.66,0.00076],
+                    [0.665,0.00148],
+                    [0.67,0.0021],
+                    [0.675,0.0024],
+                    [0.68,0.00224],
+                    [0.685,0.00167],
+                    [0.69,0.00091],
+                    [0.695,0.00026],
+                    [0.7,0.0],
+                    [0.705,0.00028],
+                    [0.71,0.00104],
+                    [0.715,0.00204],
+                    [0.72,0.00292],
+                    [0.725,0.00335],
+                    [0.73,0.00314],
+                    [0.735,0.00236],
+                    [0.74,0.00129],
+                    [0.745,0.00037],
+                    [0.75,0.0],
+                    [0.755,0.0004],
+                    [0.76,0.00152],
+                    [0.765,0.003],
+                    [0.77,0.00433],
+                    [0.775,0.005],
+                    [0.78,0.00473],
+                    [0.785,0.00359],
+                    [0.79,0.00198],
+                    [0.795,0.00058],
+                    [0.8,0.0],
+                    [0.805,0.00064],
+                    [0.81,0.00242],
+                    [0.815,0.00484],
+                    [0.82,0.00707],
+                    [0.825,0.00827],
+                    [0.83,0.00793],
+                    [0.835,0.00609],
+                    [0.84,0.00342],
+                    [0.845,0.00101],
+                    [0.85,0.0],
+                    [0.855,0.00115],
+                    [0.86,0.00447],
+                    [0.865,0.0091],
+                    [0.87,0.01356],
+                    [0.875,0.01621],
+                    [0.88,0.01591],
+                    [0.885,0.01254],
+                    [0.89,0.00723],
+                    [0.895,0.00219],
+                    [0.9,0.0],
+                    [0.905,0.00268],
+                    [0.91,0.0108],
+                    [0.915,0.02295],
+                    [0.92,0.0358],
+                    [0.925,0.04503],
+                    [0.93,0.04676],
+                    [0.935,0.03924],
+                    [0.94,0.02431],
+                    [0.945,0.008],
+                    [0.95,0.0],
+                    [0.955,0.01194],
+                    [0.96,0.0547],
+                    [0.965,0.13534],
+                    [0.97,0.25457],
+                    [0.975,0.40528],
+                    [0.98,0.57279],
+                    [0.985,0.73684],
+                    [0.99,0.87514],
+                    [0.995,0.96753],
+                    [1.0,1.0],
+                    [1.005,0.96753],
+                    [1.01,0.87514],
+                    [1.015,0.73684],
+                    [1.02,0.57279],
+                    [1.025,0.40528],
+                    [1.03,0.25457],
+                    [1.035,0.13534],
+                    [1.04,0.0547],
+                    [1.045,0.01194],
+                    [1.05,0.0],
+                    [1.055,0.008],
+                    [1.06,0.02431],
+                    [1.065,0.03924],
+                    [1.07,0.04676],
+                    [1.075,0.04503],
+                    [1.08,0.0358],
+                    [1.085,0.02295],
+                    [1.09,0.0108],
+                    [1.095,0.00268],
+                    [1.1,0.0],
+                    [1.105,0.00219],
+                    [1.11,0.00723],
+                    [1.115,0.01254],
+                    [1.12,0.01591],
+                    [1.125,0.01621],
+                    [1.13,0.01356],
+                    [1.135,0.0091],
+                    [1.14,0.00447],
+                    [1.145,0.00115],
+                    [1.15,0.0],
+                    [1.155,0.00101],
+                    [1.16,0.00342],
+                    [1.165,0.00609],
+                    [1.17,0.00793],
+                    [1.175,0.00827],
+                    [1.18,0.00707],
+                    [1.185,0.00484],
+                    [1.19,0.00242],
+                    [1.195,0.00064],
+                    [1.2,0.0],
+                    [1.205,0.00058],
+                    [1.21,0.00198],
+                    [1.215,0.00359],
+                    [1.22,0.00473],
+                    [1.225,0.005],
+                    [1.23,0.00433],
+                    [1.235,0.003],
+                    [1.24,0.00152],
+                    [1.245,0.0004],
+                    [1.25,0.0],
+                    [1.255,0.00037],
+                    [1.26,0.00129],
+                    [1.265,0.00236],
+                    [1.27,0.00314],
+                    [1.275,0.00335],
+                    [1.28,0.00292],
+                    [1.285,0.00204],
+                    [1.29,0.00104],
+                    [1.295,0.00028],
+                    [1.3,0.0],
+                    [1.305,0.00026],
+                    [1.31,0.00091],
+                    [1.315,0.00167],
+                    [1.32,0.00224],
+                    [1.325,0.0024],
+                    [1.33,0.0021],
+                    [1.335,0.00148],
+                    [1.34,0.00076],
+                    [1.345,0.0002],
+                    [1.35,0.0],
+                    [1.355,0.00019],
+                    [1.36,0.00068],
+                    [1.365,0.00124],
+                    [1.37,0.00167],
+                    [1.375,0.0018],
+                    [1.38,0.00159],
+                    [1.385,0.00112],
+                    [1.39,0.00058],
+                    [1.395,0.00016],
+                    [1.4,0.0]
+                  ],
+                  "style": "line"
+                }
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "id": "sample-8",
@@ -477,7 +2592,7 @@ body{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",s
       "type": "pdf",
       "year": "2023",
       "journal": "Journal of Applied Physics",
-      "note": "记录不同气压下的击穿延迟，整理启动波形。",
+      "note": "",
       "aliases": [
         "气体击穿",
         "微型等离子体源"
@@ -488,7 +2603,115 @@ body{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",s
       "path": "论文/放电/2023 - 微型等离子体源的启动特性.pdf",
       "folder": "论文/放电",
       "related": [],
-      "preview": "对微型放电装置施加重复脉冲，在不同背景气压下记录端电压和电流。按统一阈值确定每次击穿的起始时刻，比较不同条件下启动延迟的分布。"
+      "preview": "",
+      "guide": {
+        "kind": "参数扫描",
+        "heading": "气压升高，击穿延迟一直缩短吗？",
+        "lead": "保持脉冲波形和判定阈值相同，四组气压中 1.5 Pa 对应的击穿延迟中位数最短，为 6 μs。气压继续升到 2 Pa 时，中位数回升至 9 μs。",
+        "highlight": "中位数回升至 9 μs",
+        "method": "从脉冲起始到电流首次达到 0.5 A 的时间定义为击穿延迟。每个气压给出五次示例记录，分别计算中位数。",
+        "limit": "这四个离散的压力点只支持样本内比较。不能据此认定 1.5 Pa 就是实际装置的最佳工作气压。",
+        "figs": [
+          {
+            "n": 5,
+            "part": "",
+            "panels": "",
+            "title": "1.5 Pa 组的中位数最小",
+            "focus": "如何读出非单调变化？",
+            "read": "四个点的击穿延迟中位数依次为 12、8、6、9 μs。连线只帮助辨认趋势，气压在两个测点之间时的结果未知。",
+            "caution": "判断差异是否稳定，还要看重复测量的离散程度。",
+            "plot": {
+              "x": "背景气压 (Pa)",
+              "xt": [
+                0,
+                0.5,
+                1,
+                1.5,
+                2,
+                2.5
+              ],
+              "y": "延迟中位数 (μs)",
+              "yt": [
+                0,
+                3,
+                6,
+                9,
+                12,
+                15
+              ],
+              "lines": [
+                {
+                  "label": "中位数",
+                  "points": [
+                    [0.5,12],
+                    [1,8],
+                    [1.5,6],
+                    [2,9]
+                  ],
+                  "style": "marks"
+                }
+              ]
+            }
+          },
+          {
+            "n": 4,
+            "part": "",
+            "panels": "",
+            "title": "每组五次，先看重复性",
+            "focus": "中位数是从哪些样本得到的？",
+            "read": "每个点表示一条记录。1.5 Pa 组的五次延迟范围为 5–7 μs，2 Pa 组为 8–10 μs。取每组从小到大排序后的第三个数。",
+            "caution": "每组只有五次，尚不足以描述完整的延迟分布。",
+            "plot": {
+              "x": "背景气压 (Pa)",
+              "xt": [
+                0,
+                0.5,
+                1,
+                1.5,
+                2,
+                2.5
+              ],
+              "y": "击穿延迟 (μs)",
+              "yt": [
+                0,
+                3,
+                6,
+                9,
+                12,
+                15
+              ],
+              "lines": [
+                {
+                  "label": "单次记录",
+                  "points": [
+                    [0.5,11],
+                    [0.5,11.5],
+                    [0.5,12],
+                    [0.5,12.5],
+                    [0.5,13],
+                    [1,7],
+                    [1,7.5],
+                    [1,8],
+                    [1,8.5],
+                    [1,9],
+                    [1.5,5],
+                    [1.5,5.5],
+                    [1.5,6],
+                    [1.5,6.5],
+                    [1.5,7],
+                    [2,8],
+                    [2,8.5],
+                    [2,9],
+                    [2,9.5],
+                    [2,10]
+                  ],
+                  "style": "dots"
+                }
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "id": "sample-9",
@@ -602,7 +2825,7 @@ body{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",s
       "type": "pdf",
       "year": "2026",
       "journal": "Plasma Sources Science and Technology",
-      "note": "对比三组探针间距下的相位差，讨论如何识别空间混叠。",
+      "note": "",
       "aliases": [
         "探针间距",
         "空间混叠",
@@ -618,7 +2841,7 @@ body{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",s
       "path": "论文/备份/双探针间距-副本.pdf",
       "folder": "论文/备份",
       "related": [],
-      "preview": "用两支探针记录同一波动时，增大探针间距会使相位差更容易分辨，也会增加相位跨过一个周期的可能。本文选取三组探针间距，对照各频段的互谱相位与相干性，并用不同间距反演的波数是否一致来识别空间混叠。",
+      "preview": "",
       "group": "spacing"
     }
   ]
@@ -633,12 +2856,12 @@ function fileLabel(i,focus=false){
   return ({md:'打开笔记',html:'查看分析',pptx:'查看汇报'})[i.type]||'打开文件 ↗';
 }
 for(const item of catalog.items){
-  item.href=catalog.demo?'#example-'+encodeURIComponent(item.path):item.path.split('/').map(encodeURIComponent).join('/');
+  item.href=catalog.demo?'#example-'+encodeURIComponent(item.path):relpath(item.path);
 }
 const paths=new Map(catalog.items.map(i=>[i.path,i]));
 for(const item of catalog.items){
   item.related=(item.related||[]).map(path=>paths.get(path)).filter(Boolean)
-    .map(i=>({label:i.label||i.title,href:i.href}));
+    .map(i=>({label:i.label||i.title,href:i.href,id:i.id}));
 }
 const viewNames={all:'全部文献与资料',favorites:'我的收藏',recent:'最近打开',notes:'阅读笔记与报告'};
 const journalShort={'Physics of Plasmas':'PoP','Plasma Sources Science and Technology':'PSST','Physical Review Letters':'PRL','Physical Review E':'PRE','Journal of Applied Physics':'JAP','Applied Physics Letters':'APL','Review of Scientific Instruments':'RSI','Plasma Science and Technology':'PST','Journal of Electric Propulsion':'JEP','IEEE Transactions on Plasma Science':'IEEE TPS','Aerospace Science and Technology':'AST','Plasma Physics and Controlled Fusion':'PPCF','Journal of Plasma Physics':'JPP','Physical Review Research':'PRR','Physics of Fluids':'PoF','Machine Learning: Science and Technology':'MLST'};
@@ -652,9 +2875,6 @@ try{const raw=localStorage.getItem(storageKey);if(raw){const x=JSON.parse(raw);i
 function persist(){try{localStorage.setItem(storageKey,JSON.stringify(store))}catch(e){$('storageWarning').hidden=false}}
 const cleanName = s => norm(s).replace(/(?:老师|教授)$/u, '').replace(/[^\p{L}\p{N}]/gu, '');
 const aliasGroups=catalog.aliasGroups||[];
-
-
-
 
 const fullNames = new Set(), authorTerms = new Set(), equivalents = new Map();
 function nameForms(s) {
@@ -723,11 +2943,15 @@ function getAuthors(group) {
 }
 const topicalNameWords = new Set(['hall','langmuir','faraday','fourier','maxwell','bohm','long','young','power','ion','wave','waves','plasma']);
 function searchPlan(q) {
-  const input=keywords(q), terms=[];
+  const input=keywords(q.replace(/(?:图|\bfig(?:ure)?\.?)\s*(?=\d)/gi,'图')), terms=[];
   for(let i=0;i<input.length;i++){
     const token=input[i];
     const field=({作者:'author',年份:'year',期刊:'journal',主题:'topic'})[token.field]||token.field;
     let value=token.value;
+    const figure = !field && value.match(/^图(\d+)([a-z]?)$/i);
+    if(figure){
+      terms.push({field:'figure',value:Number(figure[1]),panel:figure[2].toLowerCase()});continue;
+    }
     if(!field || field==='author'){
       for(let j=Math.min(input.length,i+5);j>i+1;j--){
         const rest=input.slice(i+1,j);
@@ -745,6 +2969,10 @@ function searchPlan(q) {
 function score(item, terms) {
   let sum=0;
   for(const t of terms){
+    if(t.field==='figure'){
+      if(!item.guide?.figs.some(f=>!f.label&&f.n===t.value&&(!t.panel||(f.panels||f.part||'').toLowerCase().includes(t.panel))))return -1;
+      sum+=100;continue;
+    }
     if(!t.value) continue;
     if(t.person){
       if(item._authorKeys.has(t.personKey)){sum+=120;continue;}
@@ -783,22 +3011,109 @@ function filtered(terms=searchPlan(state.q)){
     if(state.sort==='year')return (+b.i.year||0)-(+a.i.year||0);
     if(state.q&&a.s!==b.s)return b.s-a.s;
     if(state.view==='recent'&&!wide)return store.recent.findIndex(x=>x.id===a.i.id)-store.recent.findIndex(x=>x.id===b.i.id);
+    if(catalog.demo&&!state.q&&state.view==='all'&&state.sort==='relevance'&&!state.topic){
+      const priority=Number(b.i.id===firstPaper?.id)-Number(a.i.id===firstPaper?.id);
+      if(priority)return priority;
+    }
     return Number(b.i.type==='pdf')-Number(a.i.type==='pdf')||Number(Boolean(b.i.label))-Number(Boolean(a.i.label))||(+b.i.year||0)-(+a.i.year||0)||a.i.title.localeCompare(b.i.title);
   });
   return records.map(x=>x.i);
 }
 
+// Only the demo uses numerical plots. Private cards use crops from the cited PDF.
+function chartSVG(plot, miniature=false) {
+  const [left,top,right,bottom] = miniature ? [75,23,764,370] : [95,65,765,369];
+  const colors=['#096e70','#c86430','#6269a5'];
+  const a=plot.xt,b=plot.yt;
+  const X=v=>left+(v-a[0])*(right-left)/(a.at(-1)-a[0]);
+  const Y=v=>bottom-(v-b[0])*(bottom-top)/(b.at(-1)-b[0]);
+  const font=miniature?32:17;
+  const px=n=>Number(n).toFixed(1);
+  const text=(x,y,v,anchor='middle',size=font,extra='')=>
+    `<text x="${px(x)}" y="${px(y)}" font-size="${size}" text-anchor="${anchor}" ${extra}>${esc(v)}</text>`;
+  const line=(x1,y1,x2,y2,c,w=1.3)=>
+    `<line x1="${px(x1)}" y1="${px(y1)}" x2="${px(x2)}" y2="${px(y2)}" stroke="${c}" stroke-width="${w}"/>`;
+  const out=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 455" width="800" height="455" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Segoe UI, Arial, sans-serif" fill="#36565e"><rect width="800" height="455" fill="white"/>'];
+  for(const [i,v] of a.entries()){
+    out.push(line(X(v),top,X(v),bottom,'#e4edea',miniature?3:1.3));
+    if(!miniature||i===0||i===a.length-1||i===Math.floor(a.length/2))out.push(text(X(v),bottom+(miniature?48:29),v));
+  }
+  for(const [i,v] of b.entries()){
+    out.push(line(left,Y(v),right,Y(v),v===0?'#a1b7b2':'#e1ebe7',miniature?3.3:1.4));
+    if(!miniature||i===0||i===b.length-1||v===0)out.push(text(left-12,Y(v)+font*.32,v,'end',miniature?25:font));
+  }
+  out.push(line(left,top,left,bottom,'#6e8e8b',miniature?5:1.7),line(left,bottom,right,bottom,'#6e8e8b',miniature?5:1.7));
+  if(!miniature){
+    out.push(text((left+right)/2,439,plot.x,'middle',19));
+    out.push(text(24,217,plot.y,'middle',19,'transform="rotate(-90 24 217)"'));
+  }
+  const n=plot.lines.length;
+  plot.lines.forEach((s,i)=>{
+    const color=colors[i%3], stroke=miniature?10:3.6, offset=(i-(n-1)/2);
+    const dot=(x,y,r)=>`<circle cx="${px(x)}" cy="${px(y)}" r="${r}" fill="${color}" stroke="white" stroke-width="${miniature?3:1.6}"/>`;
+    const bar=s.style==='bar';
+    const width=Math.min(54, (right-left)/Math.max(s.points.length*1.55*n,8));
+    if(!miniature){
+      const start=(left+right)/2-105*n+i*210;
+      if(bar)out.push(`<rect x="${start}" y="22" width="24" height="14" rx="2" fill="${color}"/>`);
+      else if(s.style==='dots')out.push(dot(start+13,29,6));
+      else out.push(`<path d="M${start} 29 h32" stroke="${color}" stroke-width="4" ${s.style==='dash'?'stroke-dasharray="9 5"':''}/>`);
+      out.push(text(start+42,35,s.label,'start',18));
+    }
+    let d='',move=true;
+    for(const point of s.points){
+      if(point===null){move=true;continue}
+      const [x,y]=[X(point[0]),Y(point[1])];
+      if(bar){
+        out.push(`<rect x="${px(x+offset*(width+6)-width/2)}" y="${px(Math.min(y,Y(0)))}" width="${px(width)}" height="${px(Math.abs(Y(0)-y))}" rx="2" fill="${color}"/>`);
+      }else{
+        d+=(move?'M':'L')+px(x)+' '+px(y)+' ';move=false;
+      }
+    }
+    if(!bar && s.style!=='dots'){
+      const dash=s.style==='dash'?`stroke-dasharray="${miniature?'24 19':'10 8'}"`:'';
+      out.push(`<path d="${d}" ${dash} fill="none" stroke="${color}" stroke-linejoin="round" stroke-linecap="round" stroke-width="${stroke}"/>`);
+    }
+    if(s.style==='dash'&&s.points.length===3){
+      for(const [x,y] of s.points)out.push('<circle cx="'+px(X(x))+'" cy="'+px(Y(y))+'" r="'+(miniature?18:9)+'" fill="white" stroke="'+color+'" stroke-width="'+(miniature?5:2.4)+'"/>');
+    }
+    if(['dots','marks'].includes(s.style)){
+      for(const [x,y] of s.points)out.push(dot(X(x),Y(y),miniature?10:5.4));
+    }
+  });
+  return out.join('')+'</svg>';
+}
+function relpath(s){
+  if(typeof s!=='string'||/^(?:[a-z][a-z\d+.-]*:|[\\/])/i.test(s)||s.split(/[\\/]/).includes('..'))return '';
+  return s.split('/').map(encodeURIComponent).join('/');
+}
+function imageURL(f, small=false){
+  if(catalog.demo&&f.plot)return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(chartSVG(f.plot,small));
+  return relpath((small&&f.small)||f.large||'');
+}
+function figLabel(f){
+  return f.label||'图 '+f.n+(f.part?(/^[a-z]/i.test(f.part)?f.part:' '+f.part):'');
+}
+function figText(g){
+  if(!g)return '';
+  return [g.kind,g.heading,g.lead,g.method,g.limit,...g.figs.flatMap(f=>[figLabel(f),f.title,f.focus,f.read,f.caution,f.basis,f.sect])].join(' ');
+}
+
 const groups=new Map();
-catalog.items.forEach(item=>{if(!item.topics.length)item.topics=['other'];item.folderGroup=item.path.split('/').slice(0,-1).join('/')||'根目录';item.journalFull=item.journal;item.journal=Object.hasOwn(journalShort,item.journal)?journalShort[item.journal]:item.journal;item.aliases=[...item.aliases,item.journalFull,item.journal];const key=item.group||item.id;if(!groups.has(key))groups.set(key,{...item,files:[],topics:[],aliases:[],related:[]});const g=groups.get(key);g.files.push(item);if(!g.year&&item.year)g.year=item.year;if(!g.journal&&item.journal){g.journal=item.journal;g.journalFull=item.journalFull;}if(item.preferred_version){for(const field of ['href','folder','author','year','journal','journalFull','label','note'])g[field]=item[field]}g.topics=[...new Set([...g.topics,...item.topics])];g.aliases=[...new Set([...g.aliases,...item.aliases])];g.related.push(...(item.related||[]));if(item.label&&!g.label)g.label=item.label;if(item.note&&!g.note)g.note=item.note;});
+catalog.items.forEach(item=>{if(!item.topics.length)item.topics=['other'];item.folderGroup=item.path.split('/').slice(0,-1).join('/')||'根目录';item.journalFull=item.journal;item.journal=Object.hasOwn(journalShort,item.journal)?journalShort[item.journal]:item.journal;item.aliases=[...item.aliases,item.journalFull,item.journal];const key=item.group||item.id;if(!groups.has(key))groups.set(key,{...item,files:[],topics:[],aliases:[],related:[]});const g=groups.get(key);g.files.push(item);if(!g.year&&item.year)g.year=item.year;if(!g.journal&&item.journal){g.journal=item.journal;g.journalFull=item.journalFull;}if(item.preferred_version){for(const field of ['href','folder','author','year','journal','journalFull','label','note','guide','title','doi','path'])g[field]=item[field]}g.topics=[...new Set([...g.topics,...item.topics])];g.aliases=[...new Set([...g.aliases,...item.aliases])];g.related.push(...(item.related||[]));if(item.label&&!g.label)g.label=item.label;if(item.note&&!g.note)g.note=item.note;});
 const items=[...groups.values()];
 const topicText=t=>topicNames[t]||'';
 items.forEach(i=>{
   i.related=[...new Map(i.related.map(r=>[r.href,r])).values()];
   i.authors=getAuthors(i);
   i._authorKeys=indexNames(i);
+  if(!i.guide && i.files.some(f=>f.guide)&&!i.files.some(f=>f.preferred_version)){
+    const primary=i.files.find(f=>f.guide);
+    i.guide=primary.guide;i.href=primary.href;i.path=primary.path;
+  }
   if(!i.author && i.authors.length)i.author=i.authors.slice(0,2).join(' · ')+(i.authors.length>2?' 等':'');
   i._topicText=memoryNorm(i.topics.map(topicText).join(' '));
-  i._text=[i.author,...i.authors,i.year,i.journal,i.title,i.label,i.note,...i.aliases,...i.topics.map(topicText),...i.files.map(f=>f.path)].join(' ');
+  i._text=[i.author,...i.authors,i.year,i.journal,i.title,i.label,i.note,i.doi,figText(i.guide),...i.aliases,...i.topics.map(topicText),...i.files.map(f=>f.path)].join(' ');
   i._norm=norm(i._text);i._compact=memoryNorm(i._text);
 });
 const byId=new Map(items.map(i=>[i.id,i]));const firstPaper=items.find(i=>i.type==='pdf'&&i.related.length)||items.find(i=>i.type==='pdf')||items[0];
@@ -808,16 +3123,188 @@ function readHash(){const p=new URLSearchParams(location.hash.slice(1));Object.a
 function saveOpen(id){store.recent=[{id,at:new Date().toISOString()},...store.recent.filter(x=>x.id!==id)].slice(0,60);persist();if(state.view==='recent')render();else renderNav()}
 function toast(s){$('toast').textContent=s;$('toast').hidden=false;setTimeout(()=>$('toast').hidden=true,2200)}
 function keywords(q){const out=[];const re=/(作者|author|年份|year|期刊|journal|主题|topic)\s*[:：]\s*("[^"]+"|[^\s]+)|"([^"]+)"|([^\s]+)/gi;let m;while((m=re.exec(q))!==null)out.push(m[1]?{field:m[1].toLowerCase(),value:m[2].replace(/^"|"$/g,'')}:{field:'',value:m[3]||m[4]});return out;}
-function renderNav(){const vcount=v=>v==='all'?items.length:v==='favorites'?items.filter(i=>store.favorites.includes(i.id)).length:v==='recent'?store.recent.filter(x=>byId.has(x.id)).length:items.filter(i=>i.type!=='pdf').length;$('views').innerHTML=Object.entries(viewNames).map(([v,n])=>`<button class="navbtn ${state.view===v&&!state.topic?'active':''}" data-view="${v}">${esc(n)}<small>${vcount(v)}</small></button>`).join('');$('topics').innerHTML=Object.entries(topicNames).map(([t,n])=>`<button class="navbtn ${state.topic===t?'active':''}" data-topic="${t}">${esc(n)}<small>${items.filter(i=>i.topics.includes(t)).length}</small></button>`).join('');$('mobileNav').innerHTML='<optgroup label="常用入口">'+Object.entries(viewNames).map(([v,n])=>`<option value="view:${v}">${esc(n)}</option>`).join('')+'</optgroup><optgroup label="研究主题">'+Object.entries(topicNames).map(([t,n])=>`<option value="topic:${t}">${esc(n)}</option>`).join('')+'</optgroup>';$('mobileNav').value=state.topic?'topic:'+state.topic:'view:'+state.view;}
-function renderFocus(){const i=byId.get(store.focus)||firstPaper;if(!i){$('focus').hidden=true;return}const related=i.related.slice(0,3);$('focus').innerHTML=`<div class="focus-main"><div class="focus-top"><b>正在阅读</b><span>${esc([i.author,i.year,i.journal].filter(Boolean).join(' · '))}</span></div><div class="focus-title">${esc(i.label||i.title)}</div>${i.label?`<p class="focus-en">${esc(i.title)}</p>`:''}<div class="actions"><a class="btn primary" href="${esc(i.href)}" target="_blank" rel="noopener" data-open="${i.id}">${fileLabel(i,true)}</a><button class="btn" data-detail="${i.id}">详情与文件位置</button><button class="btn text" data-topic="${i.topics[0]||'other'}">查看同主题文献 →</button></div></div><div class="focus-side"><b>${i.type==='pdf'?'相关笔记与分析':'相关资料'}</b>${related.length?related.map(r=>`<a href="${esc(r.href)}" target="_blank" rel="noopener">${esc(r.label)} ↗</a>`).join(''):'<small>尚未关联独立阅读笔记</small>'}<small>在“详情”中切换正在阅读的文章</small></div>`;}
-function card(i){const saved=store.favorites.includes(i.id);return `<article class="paper" data-id="${i.id}"><div class="paper-top"><div class="meta"><span class="kind">${esc(i.type.toUpperCase())}</span><span>${esc([i.author,i.year,i.journal].filter(Boolean).join(' · ')||i.folder)}</span></div><button class="star ${saved?'saved':''}" data-star="${i.id}" aria-label="${saved?'取消收藏':'收藏'}：${esc(i.label||i.title)}" aria-pressed="${saved}">${saved?'★':'☆'}</button></div><h3><button data-detail="${i.id}">${esc(i.label||i.title)}</button></h3>${i.label?`<p class="english">${esc(i.title)}</p>`:''}${i.note?`<p class="note">${esc(i.note)}</p>`:''}<div class="tags">${i.topics.filter((t,n)=>n<3).map(t=>`<button class="tag" data-topic="${t}">${esc(topicNames[t])}</button>`).join('')}</div><div class="paper-foot"><div class="actions"><a class="btn" href="${esc(i.href)}" target="_blank" rel="noopener" data-open="${i.id}">${fileLabel(i)}</a><button class="btn text" data-detail="${i.id}">详情${i.files.length>1?' · '+i.files.length+' 个文件':''}</button></div><small>${i.related.length?'有关联资料':''}</small></div></article>`}
+function renderNav(){const vcount=v=>v==='all'?items.length:v==='favorites'?items.filter(i=>store.favorites.includes(i.id)).length:v==='recent'?store.recent.filter(x=>byId.has(x.id)).length:items.filter(i=>i.type!=='pdf').length;$('views').innerHTML=Object.entries(viewNames).map(([v,n])=>`<button class="navbtn ${state.view===v&&!state.topic?'active':''}" data-view="${v}">${esc(n)}<small>${vcount(v)}</small></button>`).join('');$('topics').innerHTML=Object.entries(topicNames).map(([t,n])=>`<button class="navbtn ${state.topic===t?'active':''}" data-topic="${esc(t)}">${esc(n)}<small>${items.filter(i=>i.topics.includes(t)).length}</small></button>`).join('');$('mobileNav').innerHTML='<optgroup label="常用入口">'+Object.entries(viewNames).map(([v,n])=>`<option value="view:${v}">${esc(n)}</option>`).join('')+'</optgroup><optgroup label="研究主题">'+Object.entries(topicNames).map(([t,n])=>`<option value="topic:${esc(t)}">${esc(n)}</option>`).join('')+'</optgroup>';$('mobileNav').value=state.topic?'topic:'+state.topic:'view:'+state.view;}
+function authorLine(i){
+  const list=i.authors||[];
+  const by=list.length?list[0].replace(/\s*[（(].*$/,'')+(list.length>1?' 等':''):i.author;
+  return [by,i.year,i.journal].filter(Boolean).join(' · ')||i.folder;
+}
+function headline(i){return i.guide?.heading||i.label||i.title}
+function leadHTML(g){
+  const k=g.highlight, p=k?g.lead.indexOf(k):-1;
+  if(p<0)return esc(g.lead);
+  return esc(g.lead.slice(0,p))+'<strong>'+esc(k)+'</strong>'+esc(g.lead.slice(p+k.length));
+}
+function openLink(i,cls='btn',text=fileLabel(i)){
+  return `<a class="${cls}" href="${esc(i.href)}" target="_blank" rel="noopener" data-open="${esc(i.id)}">${esc(text)}</a>`;
+}
+function relatedButtons(i,short=false){
+  return i.related.map(r=>{
+    const target=byId.get(r.id);
+    const label=short&&target?fileLabel(target):r.label;
+    return `<a title="${esc(r.label)}" href="${esc(r.href)}" data-open="${esc(r.id)}" target="_blank" rel="noopener">${esc(label)}${catalog.demo?'':' ↗'}</a>`;
+  }).join('');
+}
+function renderFocus(){
+  const userPick=byId.get(store.focus), i=userPick||firstPaper;
+  $('focus').hidden=!i;
+  if(!i)return;
+  const badge=userPick?'正在阅读':(catalog.demo?'从这里开始':'推荐阅读');
+  $('focus').innerHTML=`<div class="continue">
+    <span>${badge}</span><button class="resume" data-detail="${esc(i.id)}">${esc(i.label||i.title)}</button>
+    </div><div class="focus-links">${i.guide?`<button class="mainfig" data-figure="0" data-record="${esc(i.id)}">先看${esc(figLabel(i.guide.figs[0]))}</button>`:openLink(i,'focusopen')}
+    ${relatedButtons(i,true)}${!catalog.demo&&i.guide?openLink(i,'focusopen'):''}</div>`;
+}
+function thumbs(i){
+  const figs=i.guide.figs;
+  return `<div class="gallery count-${figs.length}">`+figs.map((f,j)=>{
+    const full=figLabel(f)+'　'+f.title;
+    return `<button class="fig" data-figure="${j}" data-record="${esc(i.id)}" aria-label="${esc('放大'+full)}" title="${esc(f.focus)}">
+      <span class="frame"><img loading="lazy" decoding="async" alt="" src="${esc(imageURL(f,true))}"><i aria-hidden="true">⤢</i></span>
+      <span class="fig-meta"><b>${esc(figLabel(f))}</b>${!j?'<span>先看</span>':''}</span>
+      <span class="fig-short">${esc(f.title)}</span>
+    </button>`;
+  }).join('')+'</div>';
+}
+function card(i){
+  const saved=store.favorites.includes(i.id),g=i.guide;
+  const note=g?`<p class="lead">${leadHTML(g)}</p>${thumbs(i)}`:
+    `${i.label&&i.title!==i.label?`<p class="english">${esc(i.title)}</p>`:''}${i.note?`<p class="note">${esc(i.note)}</p>`:''}`;
+  return `<article class="paper${g?' illustrated':''}" data-id="${esc(i.id)}">
+    <div class="paper-top">
+      <div class="meta">${g?'':`<span class="kind">${esc(i.type.toUpperCase())}</span>`}
+      <span>${esc(authorLine(i))}</span>${g?`<b class="method">${esc(g.kind)}</b>`:''}</div>
+      <button class="star ${saved?'saved':''}" data-star="${esc(i.id)}" aria-label="${saved?'取消收藏':'收藏'} ${esc(headline(i))}" aria-pressed="${saved}">${saved?'★':'☆'}</button>
+    </div>
+    <h3><button data-detail="${esc(i.id)}">${esc(headline(i))}</button></h3>
+    ${note}
+    <div class="tags">${i.topics.slice(0,g?2:3).map(t=>`<button class="tag" data-topic="${esc(t)}">${esc(topicText(t))}</button>`).join('')}</div>
+    <div class="paper-foot"><div class="actions">${openLink(i)}
+      <button class="btn text" data-detail="${esc(i.id)}">详情${i.files.length>1?' · '+i.files.length+' 个文件':''}</button></div>
+      ${i.related.length?`<button class="rel-count" data-relations="${esc(i.id)}">${i.related.length} 份关联资料</button>`:''}
+    </div>
+  </article>`;
+}
+function sectionText(label,value){
+  return value?`<h3 class="detail-label">${esc(label)}</h3><p>${esc(value)}</p>`:'';
+}
+function showDetails(content){
+  $('detailBody').innerHTML=content;
+  if(!$('detail').open)$('detail').showModal();
+  $('detail').scrollTop=0;
+  $('detailBody').querySelector('.close')?.focus({preventScroll:true});
+}
+function dialogTop(i){
+  return `<div class="dialog-top"><span class="eyebrow">${esc(authorLine(i))}</span><button class="close" data-close aria-label="关闭详情">×</button></div>
+    <h2 class="detail-title" id="docTitle">${esc(i.label||i.title)}</h2>${i.label&&i.title!==i.label?`<p class="detail-en">${esc(i.title)}</p>`:''}`;
+}
+function figList(i){
+  if(!i.guide)return '';
+  return '<h3 class="detail-label">关键图与证据</h3>'+i.guide.figs.map((f,j)=>
+    `<button class="key-fig" data-figure="${j}" data-record="${esc(i.id)}"><b>${esc(figLabel(f))}</b><span>${esc(f.title)}</span>
+     <small>${catalog.demo?'示意图':'PDF 第 '+f.p+' 页'} ↗</small></button>`).join('');
+}
+function guideBody(i){
+  const g=i.guide;
+  if(!g)return sectionText('说明',i.note);
+  return `${sectionText('研究问题',g.heading)}${sectionText('主要发现',g.lead)}
+    ${figList(i)}${sectionText('方法与条件',g.method)}${sectionText('适用范围与限制',g.limit)}`;
+}
+function relations(i){
+  return i.related.length?`<section id="relatedDocs"><h3 class="detail-label">关联阅读与分析</h3><div class="detail-links">${relatedButtons(i)}</div></section>`:'';
+}
+function detail(id, jump=false){
+  const i=byId.get(id);if(!i)return;
+  showDetails(`${dialogTop(i)}
+    <div class="actions">${openLink(i,'btn primary')}
+      <button class="btn" data-focus="${esc(i.id)}">设为正在阅读</button>
+      <button class="btn" data-star="${esc(i.id)}">${store.favorites.includes(i.id)?'★ 已收藏':'☆ 收藏'}</button>
+    </div>
+    ${guideBody(i)}${relations(i)}
+    ${sectionText('作者',i.authors.join(' · '))}${sectionText('期刊 / 会议',i.journalFull)}${sectionText('DOI',i.doi)}
+    <h3 class="detail-label">${i.files.length>1?'同题文件':'文件位置'}</h3>
+    ${i.files.map(f=>`<div class="file-row"><a href="${esc(f.href)}" target="_blank" rel="noopener" data-open="${esc(i.id)}">${esc(f.path.split('/').pop())} ↗</a><p>${esc(f.path)}</p>
+      <button class="btn" data-copy="${esc(f.path)}">复制相对路径</button></div>`).join('')}
+    ${sectionText('研究主题',i.topics.map(topicText).join(' · '))}
+    ${sectionText('检索词',i.aliases.filter(Boolean).join(' · '))}
+    ${catalog.demo?'<p class="disclaimer">作者、论文和数据为虚构示例，图件由示意数据绘制。</p>':''}`);
+  if(jump)$('relatedDocs')?.scrollIntoView({block:'nearest'});
+}
+function demoPreview(record){
+  const i=byId.get(record.id);
+  if(!i)return;
+  saveOpen(i.id);
+  const name=({pdf:'论文摘要',md:'阅读笔记',html:'数据分析',pptx:'汇报提纲'})[i.type]||'资料';
+  const table=record.table?'<table class="sample-table">'+record.table.map((row,k)=>
+    '<tr>'+row.map(v=>k?'<td>'+esc(v)+'</td>':'<th scope="col">'+esc(v)+'</th>').join('')+'</tr>').join('')+'</table>':'';
+  showDetails(`${dialogTop(i)}
+    <div class="preview-caption">${name} · 虚构示例</div>
+    ${i.guide?guideBody(i):`<div class="preview-content">${esc(record.preview)}</div>`}${table}
+    ${relations(i)}<div class="actions"><button class="btn primary" data-close>返回导航</button><button class="btn" data-detail="${esc(i.id)}">条目详情</button></div>`);
+}
+let viewing=null;
+function zoom(turnOn){
+  $('imageFrame').classList.toggle('magnify',turnOn);
+  $('zoom').setAttribute('aria-pressed',String(turnOn));
+  $('zoom').textContent=turnOn?'适应窗口':'放大图件';
+  $('imageFrame').scrollLeft=$('imageFrame').scrollTop=0;
+}
+function showFigure(id,j){
+  const i=byId.get(id);
+  if(!i?.guide?.figs.length)return;
+  const count=i.guide.figs.length;
+  const k=(j+count)%count,f=i.guide.figs[k],v=$('viewer');
+  viewing={id,k};
+  $('figMeta').textContent=[authorLine(i),figLabel(f),catalog.demo?'模拟数据 · 示意图':f.basis].filter(Boolean).join(' · ');
+  $('figTitle').textContent=f.focus;
+  $('figRead').textContent=f.read;
+  $('figLimit').textContent=f.caution;
+  $('imageError').hidden=true;
+  const img=$('fullFig');
+  img.hidden=false;
+  img.alt=figLabel(f)+' '+f.title;
+  img.src=imageURL(f);
+  zoom(false);
+  $('counter').textContent=(k+1)+' / '+count;
+  $('prev').hidden=$('next').hidden=count<2;
+  if(catalog.demo){
+    $('figSource').textContent='图中数值仅用于演示读图方法。';
+    $('figActions').innerHTML=`<button class="btn primary" data-summary="${esc(i.id)}">查看示例摘要</button>`+
+      i.related.filter(r=>byId.get(r.id)?.type==='html').map(r=>`<button class="btn" data-summary="${esc(r.id)}">查看分析</button>`).join('');
+  }else{
+    const pageLink=(page,t)=>`<a class="btn" href="${esc(i.href)}#page=${Number(page)}" target="_blank" rel="noopener" data-open="${esc(i.id)}">${esc(t)} ↗</a>`;
+    $('figSource').textContent=f.sect||'';
+    $('figActions').innerHTML=pageLink(f.p,'PDF 第 '+f.p+' 页')+
+      [...new Set(f.refPages||[])].filter(p=>p!==f.p).map(p=>pageLink(p,'正文第 '+p+' 页')).join('');
+  }
+  v.scrollTop=0;
+  if(!v.open){v.showModal();$('figClose').focus({preventScroll:true});saveOpen(id)}
+}
+function stepFigure(n){if(viewing)showFigure(viewing.id,viewing.k+n)}
+function toggleZoom(){zoom($('zoom').getAttribute('aria-pressed')!=='true')}
+$('zoom').onclick=$('fullFig').onclick=toggleZoom;
+$('fullFig').onerror=()=>{$('fullFig').hidden=true;$('imageError').hidden=false};
+$('prev').onclick=()=>stepFigure(-1);
+$('next').onclick=()=>stepFigure(1);
+$('figClose').onclick=()=>$('viewer').close();
+$('viewer').addEventListener('click',e=>{if(e.target===$('viewer'))$('viewer').close()});
+$('viewer').addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();stepFigure(e.key==='ArrowLeft'?-1:1)}
+});
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-figure],[data-summary],[data-relations]');
+  if(!el)return;
+  const d=el.dataset;
+  if('figure'in d)showFigure(d.record,Number(d.figure));
+  else if(d.summary&&catalog.demo){$('viewer').close();demoPreview(byId.get(d.summary))}
+  else if(d.relations)detail(d.relations,true);
+});
 function render(){renderNav();if($('search').value!==state.q)$('search').value=state.q;$('typeFilter').value=state.type;$('yearFilter').value=state.year;$('journalFilter').value=state.journal;$('folderFilter').value=state.folder;$('sort').value=state.sort;$('clearSearch').hidden=!state.q;const terms=searchPlan(state.q),wide=libraryWide(terms);$('scopeControl').hidden=!state.q.trim()||(!state.topic&&state.view==='all');$('searchAll').setAttribute('aria-pressed',String(wide));$('searchWithin').setAttribute('aria-pressed',String(!wide));$('searchWithin').textContent=state.topic?topicNames[state.topic]:viewNames[state.view];const a=filtered(terms),pages=Math.max(1,Math.ceil(a.length/perPage));state.page=Math.min(state.page,pages);$('resultTitle').textContent=wide?'全部文献与资料':state.topic?topicNames[state.topic]:viewNames[state.view];$('resultCount').textContent=`${a.length} 条结果${a.length?' · '+a.reduce((s,i)=>s+i.files.length,0)+' 个文件':''}`;$('results').innerHTML=a.slice((state.page-1)*perPage,state.page*perPage).map(card).join('');$('empty').hidden=!!a.length;if(!a.length){const text=!items.length?'文献库中还没有条目。':state.view==='recent'&&!state.q?'从这里打开第一篇文章后，最近记录会显示在这里。':state.view==='favorites'&&!state.q?'点击文献卡片右上角的星标，把常用文章放到这里。':'试试作者名、标题片段或别名，也可以清除当前筛选。';$('empty').innerHTML='<h2>'+(items.length?'暂时没有匹配结果':'等待第一篇文献')+'</h2><p>'+text+'</p><button class="btn" data-reset>查看全部文献</button>'}$('pagination').innerHTML=pages>1?`<button class="btn" data-page="${state.page-1}" ${state.page===1?'disabled':''}>上一页</button><span>${state.page} / ${pages}</span><button class="btn" data-page="${state.page+1}" ${state.page===pages?'disabled':''}>下一页</button>`:'';writeHash();}
 function selectView(v){state.scope=state.q?'within':'';state.view=v;state.topic='';state.page=1;render()}
 function selectTopic(t){state.scope=state.q?'within':'';state.topic=t;state.view='all';state.page=1;render()}
 function reset(){state={view:'all',topic:'',q:'',scope:'',type:'',year:'',journal:'',folder:'',sort:'relevance',page:1};render()}
-function detail(id){const i=byId.get(id);if(!i)return;$('detailBody').innerHTML=`<div class="dialog-top"><span class="eyebrow">${esc([i.author,i.year,i.journal].filter(Boolean).join(' · ')||'本地文件')}</span><button class="close" data-close aria-label="关闭详情">×</button></div><h2 class="detail-title">${esc(i.label||i.title)}</h2>${i.label?`<p class="detail-en">${esc(i.title)}</p>`:''}${i.note?`<p>${esc(i.note)}</p>`:''}<div class="actions"><button class="btn primary" data-focus="${i.id}">设为正在阅读</button><button class="btn" data-star="${i.id}">${store.favorites.includes(i.id)?'★ 已收藏':'☆ 收藏'}</button></div>${i.authors.length?'<div class="detail-label">作者</div><p>'+esc(i.authors.join(' · '))+'</p>':''}<div class="detail-label">${i.files.length>1?'同题文件':'文件位置'}</div>${i.files.map(f=>`<div class="file-row"><a href="${esc(f.href)}" target="_blank" rel="noopener" data-open="${i.id}">${esc(f.path.split('/').pop())} ↗</a><p>${esc(f.path)}</p><button class="btn" data-copy="${esc(f.path)}">复制相对路径</button></div>`).join('')}${i.related.length?'<div class="detail-label">关联阅读与分析</div><div class="detail-links">'+i.related.map(r=>`<a href="${esc(r.href)}" target="_blank" rel="noopener">${esc(r.label)} ↗</a>`).join('')+'</div>':''}<div class="detail-label">研究主题</div><p>${esc(i.topics.map(t=>topicNames[t]).join(' · '))}</p><div class="detail-label">可用这些词找到它</div><p class="detail-alias">${esc(i.aliases.join(' · ')||i.title)}</p>`;if(!$('detail').open)$('detail').showModal();}
 async function copyPath(s){try{await navigator.clipboard.writeText(s);toast('已复制相对路径')}catch(e){const ta=document.createElement('textarea');ta.value=s;$('detailBody').appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();toast(ok?'已复制相对路径':'可直接选中上方路径复制')}}
-document.addEventListener('click',e=>{const el=e.target.closest('[data-view],[data-topic],[data-query],[data-detail],[data-star],[data-open],[data-focus],[data-close],[data-copy],[data-page],[data-reset]');if(!el)return;const d=el.dataset;if(d.view)selectView(d.view);else if(d.topic)selectTopic(d.topic);else if(d.query){reset();state.q=d.query;render();$('search').focus()}else if(d.detail)detail(d.detail);else if(d.star){store.favorites=store.favorites.includes(d.star)?store.favorites.filter(x=>x!==d.star):[...store.favorites,d.star];persist();render();if($('detail').open){$('detail').close();detail(d.star)}}else if(d.open)saveOpen(d.open);else if(d.focus){store.focus=d.focus;persist();renderFocus();$('detail').close();toast('已更新正在阅读')}else if('close'in d)$('detail').close();else if(d.copy)copyPath(d.copy);else if(d.page){state.page=+d.page;render();$('search').scrollIntoView({behavior:'smooth',block:'start'})}else if('reset'in d)reset();});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-view],[data-topic],[data-query],[data-detail],[data-star],[data-open],[data-focus],[data-close],[data-copy],[data-page],[data-reset]');if(!el)return;const d=el.dataset;if(d.view)selectView(d.view);else if(d.topic)selectTopic(d.topic);else if(d.query){reset();state.q=d.query;render();$('search').focus()}else if(d.detail)detail(d.detail);else if(d.star){store.favorites=store.favorites.includes(d.star)?store.favorites.filter(x=>x!==d.star):[...store.favorites,d.star];persist();render();if($('detail').open)detail(d.star)}else if(d.open)saveOpen(d.open);else if(d.focus){store.focus=d.focus;persist();renderFocus();$('detail').close();toast('已更新正在阅读')}else if('close'in d)$('detail').close();else if(d.copy)copyPath(d.copy);else if(d.page){state.page=+d.page;render();$('search').scrollIntoView({behavior:'smooth',block:'start'})}else if('reset'in d)reset();});
 function updateSearch(){
   const value=$('search').value;
   if(state.q===value)return;
@@ -831,7 +3318,7 @@ $('searchWithin').onclick=()=>{state.scope='within';state.page=1;render()};
 $('clearSearch').onclick=()=>{state.q='';state.scope='';state.page=1;render();$('search').focus()};$('reset').onclick=reset;
 for(const [id,key] of [['typeFilter','type'],['yearFilter','year'],['journalFilter','journal'],['folderFilter','folder'],['sort','sort']])$(id).onchange=e=>{state[key]=e.target.value;state.page=1;render()};
 $('mobileNav').onchange=e=>{const [kind,val]=e.target.value.split(':');kind==='topic'?selectTopic(val):selectView(val)};
-document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!$('detail').open){e.preventDefault();$('search').focus()}if(e.key==='Escape'&&!$('detail').open&&document.activeElement===$('search')){state.q='';state.scope='';state.page=1;render()}});
+document.addEventListener('keydown',e=>{if($('viewer').open)return;if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!$('detail').open){e.preventDefault();$('search').focus()}if(e.key==='Escape'&&!$('detail').open&&document.activeElement===$('search')){state.q='';state.scope='';state.page=1;render()}});
 $('detail').addEventListener('click',e=>{if(e.target===$('detail'))$('detail').close()});
 if(catalog.quick?.length){
   $('quick').hidden=false;
@@ -841,35 +3328,22 @@ $('exportButton').onclick=()=>{const blob=new Blob([JSON.stringify({version:2,..
 $('importButton').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x.favorites)||!Array.isArray(x.recent))throw Error();store.favorites=[...new Set([...store.favorites,...x.favorites.filter(id=>byId.has(id))])];const valid=x.recent.filter(r=>r&&byId.has(r.id)&&typeof r.at==='string');store.recent=[...new Map([...store.recent,...valid].sort((a,b)=>b.at.localeCompare(a.at)).map(r=>[r.id,r])).values()].slice(0,60);if(byId.has(x.focus))store.focus=x.focus;persist();renderFocus();render();toast('记录已导入')}catch(err){toast('无法读取记录，请选择导出的JSON文件')}e.target.value=''};
 for(const y of [...new Set(items.map(i=>i.year).filter(Boolean))].sort((a,b)=>b-a))$('yearFilter').add(new Option(y,y));for(const j of [...new Set(items.map(i=>i.journal).filter(Boolean))].sort())$('journalFilter').add(new Option(j,j));
 for(const folder of [...new Set(catalog.items.map(i=>i.folderGroup))].sort())$('folderFilter').add(new Option(folder,folder));
-$('inventory').innerHTML=`<strong>${items.filter(i=>i.type==='pdf').length}</strong> 篇论文条目<br>${catalog.items.length} 个${catalog.demo?'示例':'本地'}文件 · 含笔记与报告`;$('indexInfo').textContent=catalog.demo?'文献导航样板':'索引更新 '+catalog.generated.slice(0,10);readHash();renderFocus();render();window.addEventListener('hashchange',()=>{readHash();state.page=1;render()});
-</script>
-<script>
-// 样板用内嵌内容预览，实际文献库直接打开相对路径。
-if(catalog.demo) document.addEventListener('click',e=>{
+if(catalog.demo)document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#example-"]');
   if(!a)return;
-  e.preventDefault();
-  e.stopImmediatePropagation();
+  e.preventDefault();e.stopImmediatePropagation();
   const record=paths.get(decodeURIComponent(a.getAttribute('href').slice('#example-'.length)));
-  if(!record)return;
-  const i=byId.get(record.id);
-  saveOpen(i.id);
-  const label=({pdf:'论文摘要',md:'阅读笔记',html:'数据分析',pptx:'汇报提纲'})[i.type];
-  const table=record.table?'<table style="width:100%;border-collapse:collapse;margin:0 0 24px">'+record.table.map((row,n)=>
-     '<tr style="border-bottom:1px solid var(--line);background:'+(n?'white':'var(--pale)')+'">'+row.map(c=>'<td style="text-align:center;padding:8px 2px">'+esc(c)+'</td>').join('')+'</tr>').join('')+'</table>':'';
-  $('detailBody').innerHTML=`
-    <div class="dialog-top">
-      <span class="eyebrow">${esc([i.author,i.year,i.journal].filter(Boolean).join(' · '))}</span>
-      <button class="close" data-close aria-label="关闭">×</button>
-    </div>
-    <h2 class="detail-title">${esc(i.label||i.title)}</h2>
-    <p class="detail-en">${esc(i.title)}</p>
-    <div class="preview-caption">${label} · 虚构示例</div>
-    <div class="preview-content">${esc(record.preview)}</div>${table}
-    ${i.related.length?'<div class="detail-links" style="margin-bottom:20px">'+i.related.map(r=>`<a href="${esc(r.href)}">${esc(r.label)} ↗</a>`).join('')+'</div>':''}
-    <div class="actions"><button class="btn primary" data-close>返回导航</button><button class="btn" data-detail="${i.id}">条目详情</button></div>`;
-  if(!$('detail').open)$('detail').showModal();
-  $('detail').scrollTop=0;
+  if(record)demoPreview(record);
 },true);
+
+const numPapers=items.filter(i=>i.type==='pdf').length;
+const numFigures=items.reduce((n,i)=>n+(i.guide?.figs.length||0),0);
+$('inventory').innerHTML=`<strong>${numPapers}</strong> 篇论文　<strong>${numFigures}</strong> 张${catalog.demo?'示意图':'图件'}　<strong>${items.length-numPapers}</strong> 份资料`;
+$('libraryMark').textContent=catalog.demo?'示例库 · 虚构数据':catalog.proof?'待复核稿':'本地文献库';
+$('tip').textContent=(catalog.demo?'题录和数据均为虚构示例。':'')+'收藏与最近打开的记录保存在当前浏览器。';
+$('indexInfo').textContent=catalog.demo?'Local Paper Nav':'索引更新 '+catalog.generated.slice(0,10);
+if(catalog.demo)$('search').placeholder='搜索作者、发现或图号，如 Lin 图 2a';
+readHash();renderFocus();render();
+window.addEventListener('hashchange',()=>{readHash();state.page=1;render()});
 </script>
 </body></html>

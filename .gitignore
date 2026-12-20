@@ -1,0 +1,19 @@
+# Local research material and generated libraries
+*.pdf
+*.PDF
+*.ppt
+*.pptx
+*.docx
+paper-nav.cards/
+paper-nav.assets/
+paper-nav.proof.html
+paper-nav.html
+文献阅读记录*.json
+private/
+# Local tooling
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.DS_Store
+Thumbs.db
