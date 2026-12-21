@@ -4,12 +4,12 @@
 
 [下载示例 ZIP](https://github.com/pengzilong1234-dot/local-research-library/archive/refs/heads/main.zip)，解压后双击 `index.html` 即可试用。无需安装，示例论文和数据均为虚构。
 
-![首页并排展示两篇论文的研究问题、主要结论和关键图，图下附有一句话解读。](.github/search.png)
+![文献库总览，左侧按研究主题分类，上方可搜索和筛选，下方四张论文卡片展示结论和关键图。](.github/library-overview.png)
 
-支持按作者、期刊、关键词和图号搜索。试着搜 `Lin 图 2a`，点开图 2a，按 `→` 切到图 2b。点右下角的 **查看分析**，可以看到配套的计算过程。
+可以按作者、期刊、关键词或图号搜索。试着搜 `4.17 μs`，找到右上角那篇论文。点 **详情**，就能看到研究方法、关键图和相关的组会汇报。
 
 <p align="center">
-  <img src=".github/figure-reader.png" width="560" alt="图 2b 的放大视图，图下有读图说明和查看分析的入口。">
+  <a href=".github/paper-details.png"><img src=".github/paper-details.png" width="620" alt="单篇论文详情，包含研究问题、主要发现、关键图、方法与限制、关联汇报和原文位置。"></a>
 </p>
 
 ## 用自己的文献
@@ -25,7 +25,7 @@
 <details>
 <summary>English</summary>
 
-Search your papers offline and see the main findings and figures before opening a PDF. Unzip the [demo](https://github.com/pengzilong1234-dot/local-research-library/archive/refs/heads/main.zip), open `index.html`, and try `Lin Fig. 2a`. The demo uses fictional papers. [Build your own library](skills/local-paper-nav/references/workflow.md#english-workflow).
+Search your papers offline and see the main findings and figures before opening a PDF. Unzip the [demo](https://github.com/pengzilong1234-dot/local-research-library/archive/refs/heads/main.zip), open `index.html`, and search for `4.17 μs`. The demo uses fictional papers. [Build your own library](skills/local-paper-nav/references/workflow.md#english-workflow).
 
 </details>
 
