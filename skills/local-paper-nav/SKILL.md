@@ -1,9 +1,9 @@
 ---
 name: local-paper-nav
-description: Create, extend or verify a private, offline Local Paper Nav library from selected PDFs, notes, analyses and slides. Use this for 文献导航、图文导读卡片、关键图页码核对 or a searchable personal paper index. It is not needed for a standalone explanation of one figure.
+description: Create, extend or verify a private, offline collection with Local Research Library from selected PDFs, notes, analyses and slides. Use this for 文献导航、图文导读卡片、关键图页码核对 or a searchable personal paper index. It is not needed for a standalone explanation of one figure.
 ---
 
-# Local Paper Nav | 文献导航图文导读
+# Local Research Library | 文献导航图文导读
 
 Help readers decide what to open by showing the comparison, the finding and the most useful figure in the search results. Write in the reader's language and use the field's established terms.
 

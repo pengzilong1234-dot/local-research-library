@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>文献导航 · Local Paper Nav</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>文献导航 · Local Research Library</title>
 <meta name="referrer" content="no-referrer">
 <style>
 :root{--ink:#19333b;--muted:#64777b;--teal:#146b68;--pale:#eaf3f0;--line:#dce5e1;--paper:#f5f6f2;--gold:#a87535}
@@ -155,7 +155,7 @@ html{scrollbar-gutter:stable}
 body{font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
 body:has(dialog[open]){overflow:hidden}
 main{padding:23px clamp(22px,3vw,50px) 54px;max-width:1660px}
-.mast{align-items:center;margin-bottom:19px}
+.mast{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:19px}
 .mast-title{display:flex;gap:14px;align-items:center}
 h1{margin:0;font-size:28px;line-height:1.35;letter-spacing:0}
 .library-mark{border:1px solid #cadbd4;padding:3px 9px;color:#35685e;font-size:12px;border-radius:5px;letter-spacing:0}
@@ -261,7 +261,7 @@ h1{margin:0;font-size:28px;line-height:1.35;letter-spacing:0}
   .result-grid{grid-template-columns:minmax(0,1fr)}
   .filters select{max-width:135px}
   .mast{gap:10px}
-  .inventory{max-width:185px}
+  .inventory{white-space:nowrap}
 }
 @media(max-width:720px){
   main{padding:15px 13px 40px}
@@ -3341,7 +3341,7 @@ const numFigures=items.reduce((n,i)=>n+(i.guide?.figs.length||0),0);
 $('inventory').innerHTML=`<strong>${numPapers}</strong> 篇论文　<strong>${numFigures}</strong> 张${catalog.demo?'示意图':'图件'}　<strong>${items.length-numPapers}</strong> 份资料`;
 $('libraryMark').textContent=catalog.demo?'示例库 · 虚构数据':catalog.proof?'待复核稿':'本地文献库';
 $('tip').textContent=(catalog.demo?'题录和数据均为虚构示例。':'')+'收藏与最近打开的记录保存在当前浏览器。';
-$('indexInfo').textContent=catalog.demo?'Local Paper Nav':'索引更新 '+catalog.generated.slice(0,10);
+$('indexInfo').textContent=catalog.demo?'Local Research Library':'索引更新 '+catalog.generated.slice(0,10);
 if(catalog.demo)$('search').placeholder='搜索作者、发现或图号，如 Lin 图 2a';
 readHash();renderFocus();render();
 window.addEventListener('hashchange',()=>{readHash();state.page=1;render()});

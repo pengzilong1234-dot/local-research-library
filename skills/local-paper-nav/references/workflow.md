@@ -9,7 +9,7 @@
 打开仓库根目录，在仓库外建一个资料目录。以下例子使用 `../MyLibrary`。如果你已经有文献库，可以直接指定它，原文件不必移动。所有 `--file` 参数相对资料目录书写，目录间用 `/`。
 
 ```text
-local-paper-nav/
+local-research-library/
   index.html
   skills/local-paper-nav/scripts/cards.py
 MyLibrary/

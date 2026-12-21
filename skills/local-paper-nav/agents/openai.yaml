@@ -1,4 +1,4 @@
 interface:
-  display_name: "Local Paper Nav · 图文导读"
+  display_name: "Local Research Library · 图文导读"
   short_description: "Turn selected papers into a local illustrated library"
   default_prompt: "Use $local-paper-nav to create a local figure guide for my selected papers, verify each source and preserve existing notes."

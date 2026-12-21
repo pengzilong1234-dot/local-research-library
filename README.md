@@ -1,31 +1,82 @@
-# 文献导航 · Local Paper Nav
+# 文献导航 · Local Research Library
 
-**还没打开 PDF，就能看到论文做了什么、结论在哪些条件下成立，以及最值得先看哪张图。** 点图查看读图提示，再回到原文、阅读笔记或当时做的分析。
+**只记得图号、一句话，或图里的某个数字？** 在本地搜到论文，先看研究条件、主要结论和关键图，再打开原文、笔记或当时做的分析。
 
-[下载样板 ZIP](https://github.com/pengzilong1234-dot/local-paper-nav/archive/refs/heads/main.zip)　·　[用自己的文献](#用自己的文献)　·　[Skill](skills/local-paper-nav/SKILL.md)　·　[English](#english)
+[下载样板 ZIP](https://github.com/pengzilong1234-dot/local-research-library/archive/refs/heads/main.zip)　·　[看图上手](#看图上手)　·　[更多用法](#更多用法)　·　[用自己的文献](#用自己的文献)　·　[Skill](skills/local-paper-nav/SKILL.md)　·　[English](#english)
 
-![图文卡片示意。左侧比较三组探针间距下的相位差，右侧展示同频但不同相的两路信号。](.github/search.png)
+![两张论文卡片。左侧比较三组探针间距下的相位差，右侧展示同频信号的峰值时延。](.github/search.png)
 
-## 为什么第三组变成了负数？
+解压后双击 **`index.html`**，可以直接离线体验，无需启动服务。样板包含 8 篇虚构论文、18 张示意图和 3 份配套资料。作者和数据均为虚构，期刊名称用于演示检索。
 
-解压后双击 **`index.html`**。样板只有一个网页，断网可用，无需启动服务。
+## 看图上手
 
-1. 搜 `Lin 图 2a`，在第一张卡片里看三组探针间距的对照。
-2. 点 **图 2a**，再按右方向键切到图 2b。随着间距增大，相位差越过 π 后折回到负值。
-3. 点 **查看分析**，对照表格里 10 mm 那一行。4.00 rad 减去一周后约为 −2.28 rad。回到论文，还可以打开当时的相位差笔记。
+### 1. 从图号找回论文
 
-| 还记得什么 | 可以搜 | 能看到什么 |
+在搜索框输入 **`Lin 图 2a`**。右侧显示“1 条结果 · 2 个文件”，因为同一篇论文的两个副本共用一张卡片。点“详情”可以分别查看文件位置。
+
+![按作者和图号检索。结果卡片列出图 2a、图 2b 和图 3，并标出先看哪一张。](.github/find-a-figure.png)
+
+### 2. 对照相邻两张图
+
+点开 **图 2a**，看 10 mm 这一组。为什么原值是 4.00 rad，记录的相位却变成了负数？按 **→** 切到 **图 2b**。虚线继续上升，橙线在约 7.85 mm 处从 π 附近跳到 −π。仅凭这个负值，还不能断定波改变了传播方向。
+
+![图 2b 的大图窗口。图下方说明如何读两条曲线，以及连续扫描示例能解释什么。](.github/figure-reader.png)
+
+### 3. 回到当时的分析
+
+点图窗右下角的 **查看分析**。表格里前两组的相位差和相位主值相同，第三组的 4.00 rad 减去 2π 后约为 −2.28 rad。点表格下方的论文标题，就能回到这篇论文的摘要。
+
+![关联分析列出了三组间距的相位差和相位主值，第三组的负值以橙色标出。](.github/linked-analysis.png)
+
+<details>
+<summary><strong>打开这篇论文的阅读笔记</strong></summary>
+
+回到首页，点顶部的 **打开笔记**。这份笔记保留了波数换算公式，也记下了下次讨论要核对的相干性问题。
+
+![双探针测量笔记中保留着换算公式、待讨论的问题和关联论文链接。](.github/reading-note.png)
+
+</details>
+
+## 更多用法
+
+搜索覆盖已整理的题录、导读、图号、检索词和文件路径。可以先试这几种记法。
+
+| 还记得什么 | 输入 | 能找到什么 |
 | --- | --- | --- |
-| 只记得一句话 | `第三组怎么变负了` | 用记忆词找到探针间距的例子 |
-| 作者和期刊 | `Lin PSST` | 一篇论文的两个文件，合在同一张卡片里 |
-| 只记得图中的数字 | `4.17 μs` | 两路信号同频，峰值却不在同一时刻 |
-| 想找文献和汇报 | `呼吸振荡` | 论文、关联汇报和同主题资料 |
+| 当时讨论的问题 | `第三组怎么变负了` | 与这句检索词关联的探针间距示例 |
+| 第一作者和期刊 | `作者:Lin 期刊:PSST` | 同时满足两个条件的论文 |
+| 图里的一个数字 | `4.17 μs` | 电流与发光峰值相差八分之一个周期的例子 |
+| 组会主题 | `呼吸振荡` | 论文、汇报提纲和同主题资料 |
 
-样板包含 **8 篇虚构论文、18 张原创示意图和 3 份配套资料**。作者、研究结论与数值仅供演示，期刊名称用于测试检索。示例通过内嵌数据预览，没有真实论文附件。搜索范围是已整理的题录、导读、图号、检索词和路径。
+<details>
+<summary><strong>从一个数字找到论文，再打开组会提纲</strong></summary>
+
+搜 **`4.17 μs`**，点 **查看摘要**。图 3a 比较峰值时刻，图 3b 比较频谱主峰。两路信号的主频相同，峰值时刻仍然可以不同。
+
+![摘要把研究问题、主要发现、图 3a 和图 3b、比较条件、局限以及关联汇报放在同一处。](.github/paper-guide.png)
+
+在“关联阅读与分析”中打开 **呼吸振荡组会汇报**。提纲下方也有返回论文的链接。
+
+![组会提纲包含周期划分、发光区域、信号同步和采样频率四个讨论点。](.github/talk-outline.png)
+
+</details>
+
+<details>
+<summary><strong>收藏要对照的论文，下次从关键图接着读</strong></summary>
+
+搜 **`波间耦合`**，点两张卡片右上角的星标，再从左侧打开 **我的收藏**。在其中一篇的详情里选择 **设为正在阅读**，下次打开导航就能从顶部直达它的首张关键图。
+
+![收藏视图并排显示两篇论文。顶部保留正在阅读的论文和“先看图 5”入口。](.github/reading-list.png)
+
+</details>
 
 ## 用自己的文献
 
-先选一篇允许处理的 PDF 和一份笔记。原文件可以留在资料库内现有的目录里。个人库和公开项目建议分开放置。
+个人版能从关键图跳回 PDF 中的不同位置。下图用一份两页的合成文档生成。点 **PDF 第 2 页** 看原图，点 **正文第 1 页** 核对 45° 的相位滞后是怎么设定的。公开样板用虚构摘要演示这一步，不附带论文。
+
+![个人版读图窗口。两条曲线的峰值相差 4.17 μs，底部有原图页和正文依据页两个独立入口。](.github/pdf-evidence.png)
+
+先选一篇允许处理的 PDF 和一份笔记。文件可以留在资料库内现有的目录里。个人库和公开项目建议分开放置。
 
 ### 让编程助手协助
 
@@ -74,7 +125,9 @@ python skills/local-paper-nav/scripts/cards.py draft --root "../MyLibrary" --fil
 
 ## English
 
-**Local Paper Nav** is an offline, illustrated index for papers, notes, analyses and slides. Open `index.html`, search for `Lin Fig. 2a`, select the first chart and use the arrow keys to compare figures. All eight papers and 18 plots are fictional examples. No web server is needed.
+**Local Research Library** is an offline, illustrated index for papers, notes, analyses and slides. Unzip the project and open `index.html`. Search for `Lin Fig. 2a`, open the first chart, then use the arrow keys to compare figures. The demo uses eight fictional papers, 18 plots and three supporting documents. No server is needed.
+
+[Search by figure](.github/find-a-figure.png) · [Read the chart](.github/figure-reader.png) · [Check the analysis](.github/linked-analysis.png) · [Jump to PDF pages in a personal library](.github/pdf-evidence.png)
 
 For your own library, use the bundled [assistant skill](skills/local-paper-nav/SKILL.md) or the [manual workflow](skills/local-paper-nav/references/workflow.md#english-workflow). The generator uses Python 3.10+ and Poppler. It verifies source files, caption locations and recorded reviews. You choose the evidence and check its interpretation. Keep your own PDFs, extracted figures and generated index out of the public repository.
 
@@ -87,4 +140,4 @@ node tests/demo.cjs
 python tests/test_cards.py
 ```
 
-[MIT License](LICENSE) · [问题与建议 / Issues](https://github.com/pengzilong1234-dot/local-paper-nav/issues)
+[MIT License](LICENSE) · [问题与建议 / Issues](https://github.com/pengzilong1234-dot/local-research-library/issues)
